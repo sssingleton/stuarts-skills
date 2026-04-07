@@ -1,0 +1,9 @@
+{
+  "name": "web-fetch-tool",
+  "description": "Reference for using the Anthropic web_fetch API tool — covers versions, parameters, domain controls, citations, and pricing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Stuart",
+    "email": "stuartssingleton@gmail.com"
+  }
+}

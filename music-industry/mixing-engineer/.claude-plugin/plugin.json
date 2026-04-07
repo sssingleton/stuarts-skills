@@ -1,0 +1,9 @@
+{
+  "name": "mixing-engineer",
+  "description": "Elite mixing and mastering engineer advisor for audio production, EQ, compression, reverb, vocal chains, and mix templates.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Stuart",
+    "email": "stuartssingleton@gmail.com"
+  }
+}

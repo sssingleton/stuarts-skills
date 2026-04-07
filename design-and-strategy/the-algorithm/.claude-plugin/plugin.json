@@ -1,0 +1,9 @@
+{
+  "name": "the-algorithm",
+  "description": "5-step reasoning protocol for questioning requirements, eliminating waste, and simplifying before executing complex tasks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Stuart",
+    "email": "stuartssingleton@gmail.com"
+  }
+}

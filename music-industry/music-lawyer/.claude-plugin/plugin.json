@@ -1,0 +1,9 @@
+{
+  "name": "music-lawyer",
+  "description": "Music industry attorney and copyright law expert. Reviews contracts, drafts agreements, and explains rights, royalties, and deal structures.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Stuart",
+    "email": "stuartssingleton@gmail.com"
+  }
+}
