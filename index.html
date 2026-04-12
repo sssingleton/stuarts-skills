@@ -270,6 +270,10 @@ body::after {
   background: var(--brick);
   box-shadow: 2px 0 0 var(--brick), 0 2px 0 var(--brick);
 }
+.category-dot.dev {
+  background: #a070d0;
+  box-shadow: 2px 0 0 #a070d0, 0 2px 0 #a070d0;
+}
 
 .category-title {
   font-family: 'Press Start 2P', monospace;
@@ -328,6 +332,10 @@ body::after {
 .skill-card.design::before {
   background: var(--brick);
   border-color: var(--brick-dark);
+}
+.skill-card.dev::before {
+  background: #a070d0;
+  border-color: #7850a0;
 }
 
 .skill-card { margin-top: 12px; }
@@ -620,11 +628,11 @@ footer {
       <p class="hero-desc">Hand-built skills for Cowork and Claude Code. Each one is a standalone plugin you can install individually — grab what you need, skip what you don't.</p>
       <div class="hero-stats">
         <div class="hero-stat">
-          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-num">11</div>
           <div class="hero-stat-label">Skills</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-num">4</div>
           <div class="hero-stat-label">Categories</div>
         </div>
         <div class="hero-stat">
@@ -712,6 +720,26 @@ footer {
           </div>
         </div>
 
+        <div class="skill-card music">
+          <div class="skill-card-top">
+            <span class="skill-name">neuro-editor</span>
+            <span class="skill-version">1.0.0</span>
+          </div>
+          <h3 class="skill-title">Neuro-Editor</h3>
+          <p class="skill-desc">Neuroscience-driven video editing intelligence. Maps every cut, hook, and transition to a neural mechanism and a platform metric. Built for TikTok, Reels, Shorts, and long-form.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">video</span>
+            <span class="skill-tag">editing</span>
+            <span class="skill-tag">retention</span>
+            <span class="skill-tag">neuroscience</span>
+            <span class="skill-tag">social</span>
+          </div>
+          <div class="skill-footer">
+            <span class="skill-files">SKILL.md + 5 references + evals</span>
+            <a class="skill-install-btn" href="downloads/neuro-editor.skill" download="neuro-editor.skill">Install</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -772,6 +800,42 @@ footer {
 
   <div class="fence"></div>
 
+  <!-- Development -->
+  <section class="category">
+    <div class="container">
+      <div class="category-header">
+        <div class="category-dot dev"></div>
+        <h2 class="category-title">Development</h2>
+      </div>
+      <p class="category-desc">For hunting bugs and shipping fixes.</p>
+      <div class="skills-grid">
+
+        <div class="skill-card dev">
+          <div class="skill-card-top">
+            <span class="skill-name">bug-hunter</span>
+            <span class="skill-version">1.0.0</span>
+          </div>
+          <h3 class="skill-title">Bug Hunter</h3>
+          <p class="skill-desc">Elite bug hunter covering security vulnerability research, developer debugging, and bug operations. Reconnaissance, root cause analysis, regression prevention, and full report writing with CVSS scoring.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">security</span>
+            <span class="skill-tag">debugging</span>
+            <span class="skill-tag">OWASP</span>
+            <span class="skill-tag">triage</span>
+            <span class="skill-tag">postmortem</span>
+          </div>
+          <div class="skill-footer">
+            <span class="skill-files">SKILL.md + 4 reference files</span>
+            <a class="skill-install-btn" href="downloads/bug-hunter.skill" download="bug-hunter.skill">Install</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="fence"></div>
+
   <!-- Design & Strategy -->
   <section class="category">
     <div class="container">
@@ -823,20 +887,39 @@ footer {
 
         <div class="skill-card design">
           <div class="skill-card-top">
-            <span class="skill-name">web-fetch-tool</span>
+            <span class="skill-name">reflexivity-analysis</span>
             <span class="skill-version">1.0.0</span>
           </div>
-          <h3 class="skill-title">Web Fetch Tool</h3>
-          <p class="skill-desc">Reference guide for Claude's web_fetch tool. Covers tool versions, dynamic filtering, domain controls, citations, pricing, and combining with web search for maximum coverage.</p>
+          <h3 class="skill-title">Reflexivity Analysis</h3>
+          <p class="skill-desc">George Soros's reflexivity framework for analyzing feedback loops between perception and reality. Spots self-fulfilling prophecies in markets, startups, politics, culture, and personal decisions.</p>
           <div class="skill-tags">
-            <span class="skill-tag">web</span>
-            <span class="skill-tag">fetch</span>
-            <span class="skill-tag">API</span>
-            <span class="skill-tag">reference</span>
+            <span class="skill-tag">Soros</span>
+            <span class="skill-tag">feedback loops</span>
+            <span class="skill-tag">strategy</span>
+            <span class="skill-tag">markets</span>
           </div>
           <div class="skill-footer">
             <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/web-fetch-tool.skill" download="web-fetch-tool.skill">Install</a>
+            <a class="skill-install-btn" href="downloads/reflexivity-analysis.skill" download="reflexivity-analysis.skill">Install</a>
+          </div>
+        </div>
+
+        <div class="skill-card design">
+          <div class="skill-card-top">
+            <span class="skill-name">jungian-council</span>
+            <span class="skill-version">1.0.0</span>
+          </div>
+          <h3 class="skill-title">Jungian Council</h3>
+          <p class="skill-desc">Multi-perspective deliberation using Jung's 12 archetypes. Surfaces unconscious motivations, shadow dynamics, and archetypal tensions behind any decision or creative block.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Jung</span>
+            <span class="skill-tag">archetypes</span>
+            <span class="skill-tag">shadow</span>
+            <span class="skill-tag">decisions</span>
+          </div>
+          <div class="skill-footer">
+            <span class="skill-files">SKILL.md</span>
+            <a class="skill-install-btn" href="downloads/jungian-council.skill" download="jungian-council.skill">Install</a>
           </div>
         </div>
 
