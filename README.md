@@ -1,56 +1,39 @@
 # Stuart's Skills
 
-Custom skills for Claude (Cowork & Claude Code). Each skill is packaged as its own standalone plugin you can install individually.
+Hand-built skills for the **Claude desktop app**. Live at https://skills.stuartsingleton.com
 
-## Categories
+## Format
 
-### Music Industry
-Skills for music professionals — artists, producers, managers, and label owners.
+Every file in `downloads/` is a `.skill` — a zip with `SKILL.md` at its **root**.
+That is the format the Claude app's skill installer expects.
 
-| Skill | What it does |
-|-------|-------------|
-| [mixing-engineer](music-industry/mixing-engineer/) | Elite mixing & mastering advisor. EQ, compression, vocal chains, mix templates, plugin recommendations. |
-| [music-lawyer](music-industry/music-lawyer/) | Music industry attorney. Reviews contracts, drafts agreements, explains copyright, royalties, and deal structures. |
-| [music-marketing-genius](music-industry/music-marketing-genius/) | Full-stack music marketing. Release strategy, fan growth, playlist pitching, social media, artist branding. |
+**Do not repackage these as plugins.** A `.claude-plugin/plugin.json` + `skills/<name>/`
+layout is a *Claude Code plugin*, not a skill, and the desktop app will not install it.
+The April 2026 release shipped in that layout and none of the downloads worked.
 
-### Productivity
-Skills for running your business and organizing your knowledge.
+## Install
 
-| Skill | What it does |
-|-------|-------------|
-| [finance-expert](productivity/finance-expert/) | Proactive virtual bookkeeper. QuickBooks automation, expense tracking, tax reminders, monthly reporting. |
-| [obsidian-brain](productivity/obsidian-brain/) | Obsidian vault co-pilot. Reads, writes, links, and organizes notes using a second-brain methodology. |
+1. Download a `.skill` file.
+2. Claude desktop → **Settings › Capabilities** (not Plugins).
+3. Upload the file.
 
-### Design & Strategy
-Skills for thinking clearly and building great interfaces.
+Claude Code users: unzip into `~/.claude/skills/<skill-name>/` so `SKILL.md` sits
+directly inside that folder.
 
-| Skill | What it does |
-|-------|-------------|
-| [the-algorithm](design-and-strategy/the-algorithm/) | 5-step reasoning protocol. Question requirements, eliminate waste, simplify before executing. |
-| [ui-ux-pro-max](design-and-strategy/ui-ux-pro-max/) | Design intelligence toolkit. Curated & combined from multiple sources, then edited. Searchable databases of styles, colors, fonts, charts, and UX guidelines. |
+## Contents
 
----
+21 skills across 6 categories — music industry, business & money, development,
+thinking & strategy, focus & mind, knowledge & memory.
 
-## How to Install a Skill
+Only skills authored by Stuart are published here. Skills built on third-party
+engines or catalogs (ui-ux-pro-max, public-apis, marketing-seo, web-fetch-tool)
+are deliberately excluded.
 
-### Option 1: Upload in Cowork (easiest)
-1. Download the skill folder you want (e.g., `mixing-engineer/`)
-2. In Cowork, go to **Settings > Plugins**
-3. Click **Upload plugin** and select the folder
-4. The skill will appear in your conversations automatically
+## Rebuilding a package
 
-### Option 2: Load via Claude Code
-```bash
-claude --plugin-dir ./mixing-engineer
-```
+    cd <skill-source-folder>
+    zip -r9 ../downloads/<skill-name>.skill . -x '.*' '*/.*'
 
-### Option 3: Copy the skill manually
-Copy just the `skills/<skill-name>/` folder into your `.claude/skills/` directory:
-```bash
-cp -r mixing-engineer/skills/mixing-engineer ~/.claude/skills/
-```
-
----
-
-## Credits
-Created by Stuart. Built with Claude.
+Verify before shipping: the zip must list `SKILL.md` at the root, contain no
+`.DS_Store` or `__MACOSX`, and every `references/...` path mentioned in `SKILL.md`
+must actually exist in the archive.

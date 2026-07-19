@@ -3,973 +3,547 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stuart's Skills — Custom Claude Plugins</title>
-<meta name="description" content="Hand-built skills for Cowork and Claude Code. Grab what you need.">
+<title>Stuart's Skills — Skills for Claude</title>
+<meta name="description" content="21 hand-built skills for the Claude desktop app. Download, install, done.">
+<meta property="og:title" content="Stuart's Skills — Skills for Claude">
+<meta property="og:description" content="21 hand-built skills for the Claude desktop app.">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2358a048'/><rect x='4' y='4' width='8' height='8' fill='%2388c070'/><rect x='20' y='4' width='8' height='8' fill='%2388c070'/><rect x='12' y='12' width='8' height='8' fill='%23f0f0f0'/><rect x='4' y='20' width='24' height='8' fill='%23c07038'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-@font-face { font-display: swap; }
+:root{
+  --grass:#88c070; --grass-dark:#58a048; --grass-darker:#306830;
+  --tree:#206020; --tree-light:#40a038;
+  --roof:#c07038; --roof-light:#d88858;
+  --wall:#e8e0d8; --wall-dark:#c0b8b0;
+  --brick:#d0b060; --brick-dark:#b09030;
+  --water:#3890f8; --water-dark:#2068c0; --water-light:#68b8f8;
+  --flower-red:#d83838; --purple:#7048a0;
+  --ink:#183018; --ink-mid:#385838; --paper:#e8f0e0;
+  --sky-1:#8ec8f0; --sky-2:#bfe4f7;
+  --px:4px;
+  --shadow:rgba(24,48,24,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor;scroll-behavior:smooth}
+body{
+  font-family:'VT323',monospace; font-size:20px; line-height:1.35;
+  background:var(--grass); color:var(--ink); overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:9999; pointer-events:none;
+  background-image:linear-gradient(rgba(24,48,24,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(24,48,24,.045) 1px,transparent 1px);
+  background-size:var(--px) var(--px);
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.pixel{font-family:'Press Start 2P',monospace;letter-spacing:.5px;line-height:1.5}
 
-:root {
-  --grass: #88c070;
-  --grass-dark: #58a048;
-  --grass-darker: #306830;
-  --tree: #206020;
-  --tree-light: #40a038;
-  --roof: #c07038;
-  --roof-light: #d88858;
-  --wall: #e8e0d8;
-  --wall-dark: #c0b8b0;
-  --brick: #d0b060;
-  --brick-dark: #b09030;
-  --water: #3890f8;
-  --water-dark: #2068c0;
-  --water-light: #68b8f8;
-  --flower-red: #d83838;
-  --flower-green: #38a838;
-  --path: #a0d070;
-  --path-light: #b8e088;
-  --text-dark: #183018;
-  --text-light: #e8f0e0;
-  --text-mid: #385838;
-  --shadow: rgba(24, 48, 24, 0.3);
-  --px: 4px;
-}
+/* ══════════ SKY + TOWN ══════════ */
+.town{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 62%,#d9eec3 100%);
+  border-bottom:var(--px) solid var(--grass-darker)}
+.town::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 120%,rgba(255,244,200,.55),transparent 60%)}
+.sun{position:absolute;top:46px;right:9%;width:56px;height:56px;background:#ffe98a;
+  box-shadow:0 0 0 8px rgba(255,233,138,.35),0 0 0 18px rgba(255,233,138,.16);
+  animation:sunpulse 6s steps(2,end) infinite}
+@keyframes sunpulse{50%{box-shadow:0 0 0 12px rgba(255,233,138,.4),0 0 0 26px rgba(255,233,138,.14)}}
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+.cloud{position:absolute;background:#fff;opacity:.92;
+  box-shadow:16px -12px 0 0 #fff,36px 0 0 0 #fff,54px -8px 0 0 #fff,-6px 6px 0 0 rgba(200,224,240,.9)}
+.c1{width:44px;height:20px;top:52px;left:-140px;animation:drift 64s linear infinite}
+.c2{width:32px;height:16px;top:110px;left:-140px;animation:drift 92s linear infinite;animation-delay:-30s;opacity:.75;transform:scale(.8)}
+.c3{width:56px;height:22px;top:26px;left:-160px;animation:drift 120s linear infinite;animation-delay:-70s;opacity:.6;transform:scale(1.25)}
+@keyframes drift{to{transform:translateX(calc(100vw + 260px))}}
+.c2{animation-name:drift2} @keyframes drift2{to{transform:translateX(calc(100vw + 260px)) scale(.8)}}
+.c3{animation-name:drift3} @keyframes drift3{to{transform:translateX(calc(100vw + 300px)) scale(1.25)}}
 
-html {
-  image-rendering: pixelated;
-  -ms-interpolation-mode: nearest-neighbor;
-}
+/* hills */
+.hill{position:absolute;bottom:64px;border-radius:50% 50% 0 0}
+.h1{left:-6%;width:46%;height:120px;background:#9dd07d;opacity:.85}
+.h2{right:-8%;width:52%;height:96px;background:#8ac46c;opacity:.9}
 
-body {
-  font-family: 'VT323', monospace;
-  background: var(--grass);
-  color: var(--text-dark);
-  line-height: 1.4;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+/* trees sway */
+.treeline{position:absolute;bottom:56px;left:0;right:0;height:80px;display:flex;align-items:flex-end;gap:38px;padding-left:3%}
+.tree{position:relative;width:26px;height:52px;flex:none;transform-origin:50% 100%;animation:sway 5.5s ease-in-out infinite}
+.tree:nth-child(even){animation-duration:7s;animation-delay:-1.6s;transform:scale(.82)}
+.tree:nth-child(3n){animation-duration:6.2s;animation-delay:-3.1s;transform:scale(1.15)}
+.tree::before{content:'';position:absolute;bottom:0;left:9px;width:8px;height:18px;background:#7a4a22}
+.tree::after{content:'';position:absolute;bottom:14px;left:0;width:26px;height:34px;background:var(--tree);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 var(--tree-light)}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.tree:nth-child(even){animation-name:sway2} @keyframes sway2{0%,100%{transform:scale(.82) rotate(1.4deg)}50%{transform:scale(.82) rotate(-1.4deg)}}
+.tree:nth-child(3n){animation-name:sway3} @keyframes sway3{0%,100%{transform:scale(1.15) rotate(-1deg)}50%{transform:scale(1.15) rotate(1.2deg)}}
 
-/* Pixel grid texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px),
-    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px);
-  pointer-events: none;
-  z-index: 9999;
-}
+/* path + walker */
+.path{position:absolute;bottom:0;left:0;right:0;height:56px;background:
+  repeating-linear-gradient(90deg,#a0d070 0 16px,#b8e088 16px 32px);
+  border-top:var(--px) solid #7fae5c}
+.walker{position:absolute;bottom:18px;left:-40px;width:16px;height:24px;animation:walk 26s linear infinite}
+.walker span{position:absolute;inset:0;background:
+   linear-gradient(#2c3e70 0 10px,#d8a070 10px 14px,#c04848 14px 24px);
+   box-shadow:0 var(--px) 0 rgba(24,48,24,.25)}
+.walker::after{content:'';position:absolute;left:2px;bottom:-4px;width:12px;height:4px;background:rgba(24,48,24,.22);
+  animation:bob .5s steps(2,end) infinite}
+@keyframes walk{to{transform:translateX(calc(100vw + 80px))}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.walker span{animation:bob .5s steps(2,end) infinite}
 
-/* Scanline effect */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,0.015) 2px,
-    rgba(0,0,0,0.015) 4px
-  );
-  pointer-events: none;
-  z-index: 9998;
-}
+/* ══════════ HERO ══════════ */
+.hero{position:relative;z-index:2;padding:96px 0 190px}
+.plaque{max-width:660px;background:var(--wall);border:var(--px) solid var(--ink);
+  box-shadow:0 8px 0 var(--wall-dark),0 8px 0 var(--px) var(--ink),12px 18px 0 var(--shadow);
+  padding:34px 34px 30px;position:relative;animation:rise .7s cubic-bezier(.2,.9,.3,1) both}
+.plaque::before{content:'';position:absolute;left:-4px;right:-4px;top:-26px;height:26px;background:var(--roof);
+  clip-path:polygon(0 100%,7% 0,93% 0,100% 100%);border-bottom:var(--px) solid var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.eyebrow{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--roof);letter-spacing:1.5px;margin-bottom:16px}
+.hero h1{font-size:28px;line-height:1.7;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--grass-dark);position:relative;display:inline-block;animation:blinkc 3.4s steps(2,end) infinite}
+@keyframes blinkc{0%,88%{color:var(--grass-dark)}94%{color:var(--tree)}}
+.hero p{font-size:21px;color:var(--ink-mid);max-width:52ch}
+.stats{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.stat{background:var(--paper);border:var(--px) solid var(--ink);padding:10px 16px;min-width:96px;
+  box-shadow:0 var(--px) 0 var(--grass-darker)}
+.stat b{display:block;font-family:'Press Start 2P',monospace;font-size:15px;color:var(--grass-darker)}
+.stat span{font-size:16px;color:var(--ink-mid);text-transform:uppercase;letter-spacing:1px}
 
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+/* ══════════ NAV ══════════ */
+.nav{position:sticky;top:0;z-index:50;background:var(--grass-darker);border-bottom:var(--px) solid var(--ink);
+  box-shadow:0 var(--px) 0 rgba(24,48,24,.25)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{font-family:'Press Start 2P',monospace;font-size:9px;color:#cfe8c0;text-decoration:none;
+  padding:11px 12px;white-space:nowrap;border:2px solid transparent;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:#fff;background:var(--tree);border-color:var(--tree-light);outline:none}
 
-/* ═══ TREE BORDER TOP ═══ */
-.tree-border {
-  height: 64px;
-  background:
-    linear-gradient(var(--tree) 0%, var(--tree) 100%);
-  position: relative;
-  overflow: hidden;
-}
-.tree-border::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background:
-    repeating-linear-gradient(90deg,
-      transparent 0px, transparent 8px,
-      var(--tree-light) 8px, var(--tree-light) 24px,
-      transparent 24px, transparent 32px
-    );
-}
-.tree-border::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background:
-    repeating-linear-gradient(90deg,
-      var(--tree-light) 0px, var(--tree-light) 16px,
-      transparent 16px, transparent 24px,
-      var(--tree-light) 24px, var(--tree-light) 40px,
-      transparent 40px, transparent 48px
-    );
-}
+/* ══════════ CATEGORIES ══════════ */
+.cat{padding:56px 0 8px}
+.cat-head{display:flex;align-items:center;gap:12px}
+.cat-head h2{font-size:17px}
+.cat-count{font-family:'Press Start 2P',monospace;font-size:9px;background:var(--ink);color:var(--paper);padding:5px 8px}
+.dot{width:16px;height:16px;flex:none;box-shadow:0 0 0 var(--px) var(--ink);animation:blip 2.4s steps(2,end) infinite}
+@keyframes blip{50%{opacity:.45}}
+.dot.music{background:var(--roof)} .dot.money{background:var(--brick-dark)}
+.dot.dev{background:var(--water)} .dot.think{background:var(--flower-red)}
+.dot.mind{background:var(--purple)} .dot.brain{background:var(--tree)}
+.cat-desc{color:var(--ink-mid);margin:8px 0 24px;font-size:19px}
 
-/* ═══ HERO ═══ */
-.hero {
-  padding: 48px 0 40px;
-  position: relative;
-  background: var(--grass);
-}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--wall);border:var(--px) solid var(--ink);padding:20px 18px 16px;
+  display:flex;flex-direction:column;position:relative;
+  box-shadow:0 6px 0 var(--wall-dark),0 6px 0 var(--px) var(--ink);
+  transition:transform .12s steps(2,end),box-shadow .12s steps(2,end);
+  opacity:0;transform:translateY(18px)}
+.card.in{opacity:1;transform:translateY(0);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1),box-shadow .12s steps(2,end)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:var(--px)}
+.card.music::before{background:var(--roof)} .card.money::before{background:var(--brick-dark)}
+.card.dev::before{background:var(--water)} .card.think::before{background:var(--flower-red)}
+.card.mind::before{background:var(--purple)} .card.brain::before{background:var(--tree)}
+.card.in:hover,.card.in:focus-within{transform:translateY(-6px);box-shadow:0 12px 0 var(--wall-dark),0 12px 0 var(--px) var(--ink),8px 16px 0 var(--shadow)}
+.card:focus-visible{outline:var(--px) solid var(--tree);outline-offset:4px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.slug{font-family:'Press Start 2P',monospace;font-size:8.5px;color:var(--grass-darker);word-break:break-all}
+.size{font-size:15px;color:var(--wall-dark);flex:none}
+.card-title{font-size:12.5px;margin-bottom:10px;line-height:1.6}
+.card-desc{font-size:18.5px;color:var(--ink-mid);flex:1;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.tag{font-size:14px;background:var(--grass);color:var(--ink);padding:2px 7px;border:2px solid var(--grass-darker);text-transform:lowercase}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-top:2px dashed var(--wall-dark);padding-top:13px}
+.files{font-size:15px;color:var(--ink-mid)}
+.btn{font-family:'Press Start 2P',monospace;font-size:9px;text-decoration:none;color:#fff;
+  background:var(--grass-dark);border:var(--px) solid var(--ink);padding:12px 15px;flex:none;
+  box-shadow:0 var(--px) 0 var(--grass-darker),0 var(--px) 0 var(--px) var(--ink);
+  min-height:44px;display:flex;align-items:center;
+  transition:transform .07s steps(2,end),box-shadow .07s steps(2,end),background .1s}
+.btn:hover{background:var(--tree-light)}
+.btn:active{transform:translateY(var(--px));box-shadow:0 0 0 var(--grass-darker),0 0 0 var(--px) var(--ink)}
+.btn:focus-visible{outline:var(--px) solid var(--ink);outline-offset:3px}
 
-.hero-building {
-  background: var(--wall);
-  border: var(--px) solid var(--wall-dark);
-  padding: 32px 28px 24px;
-  position: relative;
-  max-width: 640px;
-  box-shadow: var(--px) var(--px) 0 var(--shadow);
-}
+/* ══════════ INSTALL ══════════ */
+.install{margin:72px 0 0;background:var(--grass-darker);border-top:var(--px) solid var(--ink);
+  border-bottom:var(--px) solid var(--ink);padding:56px 0;color:var(--paper)}
+.install h2{font-size:17px;margin-bottom:10px}
+.install .lede{font-size:20px;color:#c8e0b8;margin-bottom:32px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--tree);border:var(--px) solid var(--ink);padding:22px 20px;
+  box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.step b{font-family:'Press Start 2P',monospace;font-size:9px;color:#a8e08c;display:block;margin-bottom:12px}
+.step h3{font-size:11px;margin-bottom:10px;color:#fff}
+.step p{font-size:18px;color:#cfe8c0}
+.step code{background:rgba(0,0,0,.32);padding:1px 6px;color:#fff}
+.note{margin-top:26px;background:var(--brick-dark);border:var(--px) solid var(--ink);padding:16px 20px;font-size:18px;color:#241c00}
 
-/* Roof */
-.hero-building::before {
-  content: '';
-  position: absolute;
-  top: calc(-24px);
-  left: calc(-1 * var(--px));
-  right: calc(-1 * var(--px));
-  height: 24px;
-  background: var(--roof);
-  border: var(--px) solid var(--roof-light);
-  border-bottom: none;
-}
+/* ══════════ WATER + FOOTER ══════════ */
+.water{height:30px;background:repeating-linear-gradient(90deg,var(--water) 0 12px,var(--water-light) 12px 24px);
+  border-top:var(--px) solid var(--water-dark);animation:flow 2.4s steps(4,end) infinite}
+@keyframes flow{to{background-position-x:24px}}
+footer{background:var(--water-dark);color:#d8ecff;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .pixel{font-size:9px}
+footer a{color:#fff}
 
-.hero-label {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-mid);
-  margin-bottom: 16px;
+@media(max-width:1000px){ .grid,.steps{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:660px){
+  .grid,.steps{grid-template-columns:1fr}
+  .hero{padding:60px 0 150px} .hero h1{font-size:19px}
+  .plaque{padding:26px 22px} .treeline{gap:24px}
 }
-
-.hero h1 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(18px, 4vw, 28px);
-  line-height: 1.6;
-  color: var(--text-dark);
-  margin-bottom: 16px;
-  text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--grass-darker);
-}
-
-.hero-desc {
-  font-size: 22px;
-  color: var(--text-mid);
-  max-width: 500px;
-  line-height: 1.5;
-  margin-bottom: 24px;
-}
-
-.hero-stats {
-  display: flex;
-  gap: 32px;
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--path-light);
-  border: var(--px) solid var(--grass-dark);
-  padding: 8px 14px;
-  box-shadow: 2px 2px 0 var(--shadow);
-}
-
-.hero-stat-num {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 16px;
-  color: var(--text-dark);
-}
-
-.hero-stat-label {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 7px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-mid);
-}
-
-/* ═══ FENCE DIVIDER ═══ */
-.fence {
-  display: flex;
-  align-items: center;
-  height: 24px;
-  background: var(--grass);
-  overflow: hidden;
-  margin: 0;
-}
-.fence::before {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 16px;
-  background:
-    repeating-linear-gradient(90deg,
-      var(--wall-dark) 0px, var(--wall-dark) 6px,
-      transparent 6px, transparent 8px,
-      var(--wall-dark) 8px, var(--wall-dark) 14px,
-      transparent 14px, transparent 24px
-    );
-  border-top: 3px solid var(--wall-dark);
-  border-bottom: 2px solid var(--wall-dark);
-}
-
-/* ═══ CATEGORY SECTIONS ═══ */
-.category {
-  padding: 32px 0 24px;
-  background: var(--grass);
-}
-
-.category-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.category-dot {
-  width: 12px;
-  height: 12px;
-  flex-shrink: 0;
-  image-rendering: pixelated;
-}
-
-.category-dot.music {
-  background: var(--flower-red);
-  box-shadow: 2px 0 0 var(--flower-red), 0 2px 0 var(--flower-red);
-}
-.category-dot.productivity {
-  background: var(--water);
-  box-shadow: 2px 0 0 var(--water), 0 2px 0 var(--water);
-}
-.category-dot.design {
-  background: var(--brick);
-  box-shadow: 2px 0 0 var(--brick), 0 2px 0 var(--brick);
-}
-.category-dot.dev {
-  background: #a070d0;
-  box-shadow: 2px 0 0 #a070d0, 0 2px 0 #a070d0;
-}
-
-.category-title {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
-  color: var(--text-dark);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.category-desc {
-  font-size: 20px;
-  color: var(--text-mid);
-  margin-bottom: 24px;
-  padding-left: 24px;
-}
-
-/* ═══ SKILL CARDS ═══ */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-
-.skill-card {
-  background: var(--wall);
-  border: var(--px) solid var(--wall-dark);
-  padding: 20px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.1s;
-  box-shadow: var(--px) var(--px) 0 var(--shadow);
-  cursor: default;
-}
-
-/* Roof stripe on cards */
-.skill-card::before {
-  content: '';
-  position: absolute;
-  top: calc(-12px);
-  left: calc(-1 * var(--px));
-  right: calc(-1 * var(--px));
-  height: 12px;
-  border: var(--px) solid transparent;
-  border-bottom: none;
-}
-
-.skill-card.music::before {
-  background: var(--flower-red);
-  border-color: #b02828;
-}
-.skill-card.productivity::before {
-  background: var(--water);
-  border-color: var(--water-dark);
-}
-.skill-card.design::before {
-  background: var(--brick);
-  border-color: var(--brick-dark);
-}
-.skill-card.dev::before {
-  background: #a070d0;
-  border-color: #7850a0;
-}
-
-.skill-card { margin-top: 12px; }
-
-.skill-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: calc(var(--px) + 2px) calc(var(--px) + 2px) 0 var(--shadow);
-}
-
-.skill-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-
-.skill-name {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 7px;
-  color: var(--text-mid);
-}
-
-.skill-version {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 7px;
-  color: var(--text-mid);
-  background: var(--path-light);
-  padding: 2px 6px;
-  border: 2px solid var(--grass-dark);
-}
-
-.skill-title {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-bottom: 8px;
-  color: var(--text-dark);
-}
-
-.skill-desc {
-  font-size: 18px;
-  color: var(--text-mid);
-  line-height: 1.45;
-  margin-bottom: 12px;
-  flex: 1;
-}
-
-.skill-provenance {
-  font-style: italic;
-  color: var(--grass-darker);
-  font-size: 16px;
-}
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-
-.skill-tag {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 6px;
-  padding: 3px 7px;
-  background: var(--path);
-  color: var(--text-dark);
-  border: 2px solid var(--grass-dark);
-}
-
-.skill-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 10px;
-  border-top: 2px dashed var(--wall-dark);
-  margin-top: auto;
-}
-
-.skill-files {
-  font-size: 14px;
-  color: var(--text-mid);
-}
-
-/* ═══ INSTALL BUTTON ═══ */
-.skill-install-btn {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 9px;
-  padding: 8px 16px;
-  border: var(--px) solid var(--grass-darker);
-  background: var(--grass-dark);
-  color: var(--text-light);
-  cursor: pointer;
-  transition: all 0.1s;
-  box-shadow: 2px 2px 0 var(--shadow);
-  text-decoration: none;
-  display: inline-block;
-  line-height: 1;
-}
-
-.skill-install-btn:hover {
-  background: var(--grass-darker);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--shadow);
-}
-
-.skill-install-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0px 0px 0 var(--shadow);
-}
-
-/* ═══ FLOWERS (decorative) ═══ */
-.flowers {
-  display: flex;
-  gap: 12px;
-  padding: 16px 0;
-  flex-wrap: wrap;
-}
-.flower {
-  width: 16px;
-  height: 16px;
-  position: relative;
-}
-.flower::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 2px;
-  width: 12px; height: 12px;
-  background: var(--flower-red);
-  border-radius: 50%;
-}
-.flower::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 6px;
-  width: 4px; height: 8px;
-  background: var(--flower-green);
-}
-
-/* ═══ INSTALL SECTION ═══ */
-.install-section {
-  padding: 40px 0;
-  background: var(--grass);
-}
-
-.install-section h2 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(14px, 3vw, 18px);
-  margin-bottom: 8px;
-  color: var(--text-dark);
-  text-shadow: 2px 2px 0 rgba(255,255,255,0.2);
-}
-
-.install-section .subtitle {
-  font-size: 22px;
-  color: var(--text-mid);
-  margin-bottom: 32px;
-  max-width: 480px;
-}
-
-.install-methods {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.install-method {
-  background: var(--wall);
-  border: var(--px) solid var(--wall-dark);
-  padding: 24px;
-  box-shadow: var(--px) var(--px) 0 var(--shadow);
-}
-
-.install-method-num {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  color: var(--grass-darker);
-  margin-bottom: 12px;
-}
-
-.install-method h3 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
-  line-height: 1.6;
-  margin-bottom: 8px;
-  color: var(--text-dark);
-}
-
-.install-method p {
-  font-size: 19px;
-  color: var(--text-mid);
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.code-block {
-  background: var(--tree);
-  border: var(--px) solid var(--grass-darker);
-  padding: 12px 14px;
-  font-family: 'VT323', monospace;
-  font-size: 17px;
-  color: var(--path-light);
-  overflow-x: auto;
-  line-height: 1.4;
-  white-space: pre;
-  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3);
-}
-
-/* ═══ WATER FOOTER ═══ */
-.water-border {
-  height: 48px;
-  background: var(--water);
-  position: relative;
-  overflow: hidden;
-}
-.water-border::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: repeating-linear-gradient(90deg,
-    var(--water-light) 0px, var(--water-light) 16px,
-    var(--water) 16px, var(--water) 32px
-  );
-  animation: waterFlow 3s linear infinite;
-}
-@keyframes waterFlow {
-  0% { background-position: 0 0; }
-  100% { background-position: 32px 0; }
-}
-.water-border::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: var(--water-dark);
-}
-
-footer {
-  padding: 24px 0;
-  background: var(--grass-dark);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-left {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 7px;
-  color: var(--text-light);
-  line-height: 2;
-}
-
-.footer-right {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 7px;
-  color: var(--path);
-}
-
-/* ═══ RESPONSIVE ═══ */
-@media (max-width: 640px) {
-  .hero { padding: 32px 0 24px; }
-  .hero-building { padding: 24px 20px 20px; }
-  .hero-stats { gap: 16px; flex-wrap: wrap; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .install-methods { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
-}
-
-@media (max-width: 480px) {
-  .skills-grid { grid-template-columns: 1fr; }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .card{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<div class="tree-border"></div>
+<div class="town">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="hill h1"></div><div class="hill h2"></div>
+  <div class="treeline">
+    <i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i>
+    <i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i>
+    <i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i>
+  </div>
+  <div class="path"></div>
+  <div class="walker"><span></span></div>
 
-<header class="hero">
-  <div class="container">
-    <div class="hero-building">
-      <div class="hero-label">Custom plugins</div>
-      <h1>Skills for <em>Claude</em></h1>
-      <p class="hero-desc">Hand-built skills for Cowork and Claude Code. Each one is a standalone plugin you can install individually — grab what you need, skip what you don't.</p>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-num">11</div>
-          <div class="hero-stat-label">Skills</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">4</div>
-          <div class="hero-stat-label">Categories</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">v1.0</div>
-          <div class="hero-stat-label">Release</div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="plaque">
+        <div class="eyebrow">▸ SKILLS FOR THE CLAUDE APP</div>
+        <h1>Stuart's <em>Skills</em></h1>
+        <p>21 skills I built and use every day. Download one, drop it into Claude, and it knows what I know about that thing. No accounts, no install script, no dependencies.</p>
+        <div class="stats">
+          <div class="stat"><b>21</b><span>Skills</span></div>
+          <div class="stat"><b>6</b><span>Categories</span></div>
+          <div class="stat"><b>v2.0</b><span>Release</span></div>
         </div>
       </div>
     </div>
-    <div class="flowers">
-      <div class="flower"></div><div class="flower"></div><div class="flower"></div>
-      <div class="flower"></div><div class="flower"></div><div class="flower"></div>
-      <div class="flower"></div><div class="flower"></div>
-    </div>
-  </div>
-</header>
+  </header>
+</div>
 
-<div class="fence"></div>
+<nav class="nav"><div class="wrap"><a href="#music">Music Industry</a><a href="#money">Business &amp; Money</a><a href="#dev">Development</a><a href="#think">Thinking &amp; Strategy</a><a href="#mind">Focus &amp; Mind</a><a href="#brain">Knowledge &amp; Memory</a></div></nav>
 
 <main>
-  <!-- Music Industry -->
-  <section class="category">
-    <div class="container">
-      <div class="category-header">
-        <div class="category-dot music"></div>
-        <h2 class="category-title">Music Industry</h2>
+
+  <section class="cat" id="music">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot music"></span><h2>Music Industry</h2><span class="cat-count">4</span></div>
+      <p class="cat-desc">For artists, producers, managers and label owners.</p>
+      <div class="grid">
+        <article class="card music" tabindex="0">
+          <div class="card-top"><span class="slug">mixing-engineer</span><span class="size">20 KB</span></div>
+          <h3 class="card-title">Mixing Engineer</h3>
+          <p class="card-desc">Mix and master advice that actually commits to an answer. EQ moves, compression settings, vocal chains, gain staging, bus processing, plugin picks by name, and full session templates by genre.</p>
+          <div class="tags"><span class="tag">EQ</span><span class="tag">compression</span><span class="tag">vocals</span><span class="tag">mastering</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 2 files</span>
+            <a class="btn" href="downloads/mixing-engineer.skill" download="mixing-engineer.skill">Install</a>
+          </div>
+        </article>
+        <article class="card music" tabindex="0">
+          <div class="card-top"><span class="slug">music-lawyer</span><span class="size">26 KB</span></div>
+          <h3 class="card-title">Music Lawyer</h3>
+          <p class="card-desc">Entertainment attorney in a file. Reviews and redlines contracts, explains copyright and royalty structures, sample clearance, producer points, and what a fair deal actually looks like.</p>
+          <div class="tags"><span class="tag">contracts</span><span class="tag">copyright</span><span class="tag">royalties</span><span class="tag">splits</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 3 files</span>
+            <a class="btn" href="downloads/music-lawyer.skill" download="music-lawyer.skill">Install</a>
+          </div>
+        </article>
+        <article class="card music" tabindex="0">
+          <div class="card-top"><span class="slug">music-marketing-genius</span><span class="size">6 KB</span></div>
+          <h3 class="card-title">Music Marketing Genius</h3>
+          <p class="card-desc">Career-making manager plus digital marketer. Release strategy, fanbase growth, playlist pitching, bios and EPKs. Built on one belief: 100 true fans beat 10,000,000 passive streams.</p>
+          <div class="tags"><span class="tag">releases</span><span class="tag">fanbase</span><span class="tag">playlists</span><span class="tag">EPK</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/music-marketing-genius.skill" download="music-marketing-genius.skill">Install</a>
+          </div>
+        </article>
+        <article class="card music" tabindex="0">
+          <div class="card-top"><span class="slug">neuro-editor</span><span class="size">34 KB</span></div>
+          <h3 class="card-title">Neuro Editor</h3>
+          <p class="card-desc">Video editing through attention science. Hook design, cut timing, retention curves and scroll-stopping structure for Reels, Shorts and TikTok — grounded in how attention actually works.</p>
+          <div class="tags"><span class="tag">retention</span><span class="tag">hooks</span><span class="tag">pacing</span><span class="tag">shorts</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 6 files</span>
+            <a class="btn" href="downloads/neuro-editor.skill" download="neuro-editor.skill">Install</a>
+          </div>
+        </article>
       </div>
-      <p class="category-desc">For artists, producers, managers, and label owners.</p>
-      <div class="skills-grid">
-
-        <div class="skill-card music">
-          <div class="skill-card-top">
-            <span class="skill-name">mixing-engineer</span>
-            <span class="skill-version">1.0.0</span>
+    </div>
+  </section>
+  <section class="cat" id="money">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot money"></span><h2>Business &amp; Money</h2><span class="cat-count">2</span></div>
+      <p class="cat-desc">Bookkeeping, taxes and knowing where the money went.</p>
+      <div class="grid">
+        <article class="card money" tabindex="0">
+          <div class="card-top"><span class="slug">finance-expert</span><span class="size">6 KB</span></div>
+          <h3 class="card-title">Finance Expert</h3>
+          <p class="card-desc">QuickBooks power user, bookkeeper and analyst in one. Categorises transactions, reconciles accounts, reads your P&amp;L back to you in plain English, and answers &#x27;am I actually profitable&#x27;.</p>
+          <div class="tags"><span class="tag">QuickBooks</span><span class="tag">P&amp;L</span><span class="tag">cash flow</span><span class="tag">invoicing</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/finance-expert.skill" download="finance-expert.skill">Install</a>
           </div>
-          <h3 class="skill-title">Mixing Engineer</h3>
-          <p class="skill-desc">World-class mixing and mastering advisor. EQ, compression, vocal chains, gain staging, bus processing, plugin recommendations, and full session templates by genre.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">EQ</span>
-            <span class="skill-tag">compression</span>
-            <span class="skill-tag">vocals</span>
-            <span class="skill-tag">mastering</span>
-            <span class="skill-tag">Logic Pro</span>
+        </article>
+        <article class="card money" tabindex="0">
+          <div class="card-top"><span class="slug">us-tax-expert</span><span class="size">29 KB</span></div>
+          <h3 class="card-title">US Tax Expert</h3>
+          <p class="card-desc">Federal and state tax for freelancers, small businesses and investors. Deductions, quarterly estimates, S-corp vs LLC, QBI, depreciation, capital gains — planning and prep, not just definitions.</p>
+          <div class="tags"><span class="tag">deductions</span><span class="tag">S-corp</span><span class="tag">estimates</span><span class="tag">1099</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 5 files</span>
+            <a class="btn" href="downloads/us-tax-expert.skill" download="us-tax-expert.skill">Install</a>
           </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md + 2 reference files</span>
-            <a class="skill-install-btn" href="downloads/mixing-engineer.skill" download="mixing-engineer.skill">Install</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="cat" id="dev">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot dev"></span><h2>Development</h2><span class="cat-count">4</span></div>
+      <p class="cat-desc">Building, shipping and un-breaking things.</p>
+      <div class="grid">
+        <article class="card dev" tabindex="0">
+          <div class="card-top"><span class="slug">bug-hunter</span><span class="size">27 KB</span></div>
+          <h3 class="card-title">Bug Hunter</h3>
+          <p class="card-desc">Security hunting and developer debugging in one skill. OWASP classes, CVSS scoring, root-cause discipline, and postmortems that find the system failure instead of a person to blame.</p>
+          <div class="tags"><span class="tag">OWASP</span><span class="tag">debugging</span><span class="tag">CVSS</span><span class="tag">postmortem</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 5 files</span>
+            <a class="btn" href="downloads/bug-hunter.skill" download="bug-hunter.skill">Install</a>
           </div>
-        </div>
-
-        <div class="skill-card music">
-          <div class="skill-card-top">
-            <span class="skill-name">music-lawyer</span>
-            <span class="skill-version">1.0.0</span>
+        </article>
+        <article class="card dev" tabindex="0">
+          <div class="card-top"><span class="slug">game-design</span><span class="size">27 KB</span></div>
+          <h3 class="card-title">Game Design</h3>
+          <p class="card-desc">Design, tune and ship browser games. Core loops, difficulty curves, bar-locked Web Audio, leaderboards — plus the nine recurring bugs already solved so you never pay for them twice.</p>
+          <div class="tags"><span class="tag">Canvas 2D</span><span class="tag">audio</span><span class="tag">difficulty</span><span class="tag">leaderboards</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 7 files</span>
+            <a class="btn" href="downloads/game-design.skill" download="game-design.skill">Install</a>
           </div>
-          <h3 class="skill-title">Music Lawyer</h3>
-          <p class="skill-desc">Elite entertainment attorney. Reviews and drafts contracts, explains copyright law, royalty structures, sampling clearance, and deal negotiation strategy.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">contracts</span>
-            <span class="skill-tag">copyright</span>
-            <span class="skill-tag">royalties</span>
-            <span class="skill-tag">deals</span>
+        </article>
+        <article class="card dev" tabindex="0">
+          <div class="card-top"><span class="slug">screenshot-to-code</span><span class="size">10 KB</span></div>
+          <h3 class="card-title">Screenshot to Code</h3>
+          <p class="card-desc">A cognitive tool, not a web dev one. Converts any screenshot into structured code so Claude sees precisely instead of impressionistically. The code is scaffolding — you may never look at it.</p>
+          <div class="tags"><span class="tag">vision</span><span class="tag">layout</span><span class="tag">analysis</span><span class="tag">cloning</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 3 files</span>
+            <a class="btn" href="downloads/screenshot-to-code.skill" download="screenshot-to-code.skill">Install</a>
           </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md + 3 reference files</span>
-            <a class="skill-install-btn" href="downloads/music-lawyer.skill" download="music-lawyer.skill">Install</a>
+        </article>
+        <article class="card dev" tabindex="0">
+          <div class="card-top"><span class="slug">3d-printing-design</span><span class="size">37 KB</span></div>
+          <h3 class="card-title">3D Printing Design</h3>
+          <p class="card-desc">Design-for-additive co-pilot for FDM. Wall thickness, overhangs, tolerances, orientation, part splitting — and a headless pre-flight checker that virtually test-prints an STL before you waste six hours.</p>
+          <div class="tags"><span class="tag">FDM</span><span class="tag">OpenSCAD</span><span class="tag">STL check</span><span class="tag">Bambu</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 9 files</span>
+            <a class="btn" href="downloads/3d-printing-design.skill" download="3d-printing-design.skill">Install</a>
           </div>
-        </div>
-
-        <div class="skill-card music">
-          <div class="skill-card-top">
-            <span class="skill-name">music-marketing-genius</span>
-            <span class="skill-version">1.0.0</span>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="cat" id="think">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot think"></span><h2>Thinking &amp; Strategy</h2><span class="cat-count">6</span></div>
+      <p class="cat-desc">Structured reasoning for decisions that matter.</p>
+      <div class="grid">
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">the-algorithm</span><span class="size">2 KB</span></div>
+          <h3 class="card-title">The Algorithm</h3>
+          <p class="card-desc">Musk&#x27;s five-step protocol as a pre-flight wrapper. Question the requirement, delete the part, simplify, accelerate, automate — run before execution, so you don&#x27;t build the wrong thing beautifully.</p>
+          <div class="tags"><span class="tag">first principles</span><span class="tag">simplify</span><span class="tag">audit</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/the-algorithm.skill" download="the-algorithm.skill">Install</a>
           </div>
-          <h3 class="skill-title">Music Marketing Genius</h3>
-          <p class="skill-desc">Full-stack music marketing advisor. Release strategy, true fan methodology, playlist pitching, social media playbooks, press kits, and artist branding.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">marketing</span>
-            <span class="skill-tag">Spotify</span>
-            <span class="skill-tag">social</span>
-            <span class="skill-tag">branding</span>
+        </article>
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">premortem</span><span class="size">16 KB</span></div>
+          <h3 class="card-title">Premortem</h3>
+          <p class="card-desc">Assume the plan already failed, then work backwards to why. Red-teams launches, roadmaps and architectures before you commit — and fires proactively when you&#x27;re clearly fishing for validation.</p>
+          <div class="tags"><span class="tag">red team</span><span class="tag">risk</span><span class="tag">pre-mortem</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 5 files</span>
+            <a class="btn" href="downloads/premortem.skill" download="premortem.skill">Install</a>
           </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/music-marketing-genius.skill" download="music-marketing-genius.skill">Install</a>
+        </article>
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">consciousness-council</span><span class="size">2 KB</span></div>
+          <h3 class="card-title">Consciousness Council</h3>
+          <p class="card-desc">A Mind Council deliberation. Assembles distinct perspectives that genuinely disagree, lets them argue, then synthesises — for decisions with no obvious right answer.</p>
+          <div class="tags"><span class="tag">deliberation</span><span class="tag">multi-agent</span><span class="tag">decisions</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/consciousness-council.skill" download="consciousness-council.skill">Install</a>
           </div>
-        </div>
-
-        <div class="skill-card music">
-          <div class="skill-card-top">
-            <span class="skill-name">neuro-editor</span>
-            <span class="skill-version">1.0.0</span>
+        </article>
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">jungian-council</span><span class="size">5 KB</span></div>
+          <h3 class="card-title">Jungian Council</h3>
+          <p class="card-desc">Jung&#x27;s twelve archetypes as a deliberation panel, with shadow analysis and individuation. Surfaces the motive underneath the decision, not just the logic on top of it.</p>
+          <div class="tags"><span class="tag">archetypes</span><span class="tag">shadow</span><span class="tag">Jung</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/jungian-council.skill" download="jungian-council.skill">Install</a>
           </div>
-          <h3 class="skill-title">Neuro-Editor</h3>
-          <p class="skill-desc">Neuroscience-driven video editing intelligence. Maps every cut, hook, and transition to a neural mechanism and a platform metric. Built for TikTok, Reels, Shorts, and long-form.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">video</span>
-            <span class="skill-tag">editing</span>
-            <span class="skill-tag">retention</span>
-            <span class="skill-tag">neuroscience</span>
-            <span class="skill-tag">social</span>
+        </article>
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">reflexivity-analysis</span><span class="size">5 KB</span></div>
+          <h3 class="card-title">Reflexivity Analysis</h3>
+          <p class="card-desc">Soros&#x27;s reflexivity framework applied to any system with thinking participants. Finds the feedback loops between perception and reality — where bubbles form and narratives outrun fundamentals.</p>
+          <div class="tags"><span class="tag">feedback loops</span><span class="tag">bubbles</span><span class="tag">Soros</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md only</span>
+            <a class="btn" href="downloads/reflexivity-analysis.skill" download="reflexivity-analysis.skill">Install</a>
           </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md + 5 references + evals</span>
-            <a class="skill-install-btn" href="downloads/neuro-editor.skill" download="neuro-editor.skill">Install</a>
+        </article>
+        <article class="card think" tabindex="0">
+          <div class="card-top"><span class="slug">dhdna-profiler</span><span class="size">6 KB</span></div>
+          <h3 class="card-title">DHDNA Profiler</h3>
+          <p class="card-desc">Extracts a cognitive fingerprint from any text. How this person reasons, decides, and structures thought — useful for writing to them, or understanding why two people keep talking past each other.</p>
+          <div class="tags"><span class="tag">cognition</span><span class="tag">profiling</span><span class="tag">voice</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 1 file</span>
+            <a class="btn" href="downloads/dhdna-profiler.skill" download="dhdna-profiler.skill">Install</a>
           </div>
-        </div>
-
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="cat" id="mind">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot mind"></span><h2>Focus &amp; Mind</h2><span class="cat-count">2</span></div>
+      <p class="cat-desc">For the state you&#x27;re in before the work starts.</p>
+      <div class="grid">
+        <article class="card mind" tabindex="0">
+          <div class="card-top"><span class="slug">executive-function</span><span class="size">11 KB</span></div>
+          <h3 class="card-title">Executive Function</h3>
+          <p class="card-desc">For stuck, scattered, overwhelmed or frozen. Shatters task paralysis into the smallest possible physical next action — plus dopamine menus, body doubling and context-switch bridges.</p>
+          <div class="tags"><span class="tag">ADHD</span><span class="tag">paralysis</span><span class="tag">focus</span><span class="tag">body double</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 2 files</span>
+            <a class="btn" href="downloads/executive-function.skill" download="executive-function.skill">Install</a>
+          </div>
+        </article>
+        <article class="card mind" tabindex="0">
+          <div class="card-top"><span class="slug">mood-stabilizer</span><span class="size">14 KB</span></div>
+          <h3 class="card-title">Mood Stabilizer</h3>
+          <p class="card-desc">Primes Claude&#x27;s reasoning at session start. Activates calm, rigorous thinking and suppresses sycophancy and performative enthusiasm — based on published emotion vector research.</p>
+          <div class="tags"><span class="tag">priming</span><span class="tag">rigour</span><span class="tag">anti-sycophancy</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 4 files</span>
+            <a class="btn" href="downloads/mood-stabilizer.skill" download="mood-stabilizer.skill">Install</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="cat" id="brain">
+    <div class="wrap">
+      <div class="cat-head"><span class="dot brain"></span><h2>Knowledge &amp; Memory</h2><span class="cat-count">3</span></div>
+      <p class="cat-desc">Systems that make Claude compound instead of reset.</p>
+      <div class="grid">
+        <article class="card brain" tabindex="0">
+          <div class="card-top"><span class="slug">obsidian-brain</span><span class="size">13 KB</span></div>
+          <h3 class="card-title">Obsidian Brain</h3>
+          <p class="card-desc">Turns an Obsidian vault into Claude&#x27;s working memory. Projects, threads, decisions and constraints — with templates, linking discipline, weekly reviews and duplicate-vault detection.</p>
+          <div class="tags"><span class="tag">Obsidian</span><span class="tag">MOCs</span><span class="tag">reviews</span><span class="tag">templates</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 6 files</span>
+            <a class="btn" href="downloads/obsidian-brain.skill" download="obsidian-brain.skill">Install</a>
+          </div>
+        </article>
+        <article class="card brain" tabindex="0">
+          <div class="card-top"><span class="slug">self-learning</span><span class="size">8 KB</span></div>
+          <h3 class="card-title">Self Learning</h3>
+          <p class="card-desc">Claude gets measurably smarter each session. Records pitfalls, strategies and verified solutions into a durable playbook it reads before acting — so the same mistake never costs you twice.</p>
+          <div class="tags"><span class="tag">playbook</span><span class="tag">memory</span><span class="tag">heartbeat</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 3 files</span>
+            <a class="btn" href="downloads/self-learning.skill" download="self-learning.skill">Install</a>
+          </div>
+        </article>
+        <article class="card brain" tabindex="0">
+          <div class="card-top"><span class="slug">llm-wiki</span><span class="size">36 KB</span></div>
+          <h3 class="card-title">LLM Wiki</h3>
+          <p class="card-desc">A compounding knowledge wiki. Ingests articles, PDFs and transcripts, extracts linked concept atoms, flags contradictions, and gets richer with every source instead of piling up unread.</p>
+          <div class="tags"><span class="tag">Zettelkasten</span><span class="tag">ingest</span><span class="tag">glossary</span></div>
+          <div class="card-foot">
+            <span class="files">SKILL.md + 29 files</span>
+            <a class="btn" href="downloads/llm-wiki.skill" download="llm-wiki.skill">Install</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <div class="fence"></div>
-
-  <!-- Productivity -->
-  <section class="category">
-    <div class="container">
-      <div class="category-header">
-        <div class="category-dot productivity"></div>
-        <h2 class="category-title">Productivity</h2>
-      </div>
-      <p class="category-desc">For running your business and organizing your knowledge.</p>
-      <div class="skills-grid">
-
-        <div class="skill-card productivity">
-          <div class="skill-card-top">
-            <span class="skill-name">finance-expert</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">Finance Expert</h3>
-          <p class="skill-desc">Proactive virtual bookkeeper. Automates QuickBooks workflows, categorizes transactions, tracks 1099s, forecasts expenses, and emails you only the questions it can't answer itself.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">QuickBooks</span>
-            <span class="skill-tag">bookkeeping</span>
-            <span class="skill-tag">tax</span>
-            <span class="skill-tag">invoicing</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/finance-expert.skill" download="finance-expert.skill">Install</a>
-          </div>
-        </div>
-
-        <div class="skill-card productivity">
-          <div class="skill-card-top">
-            <span class="skill-name">obsidian-brain</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">Obsidian Brain</h3>
-          <p class="skill-desc">Obsidian vault co-pilot that thinks in links, not folders. Reads, writes, and connects notes using projects, threads, decisions, and a full second-brain methodology.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">Obsidian</span>
-            <span class="skill-tag">PKM</span>
-            <span class="skill-tag">Zettelkasten</span>
-            <span class="skill-tag">notes</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/obsidian-brain.skill" download="obsidian-brain.skill">Install</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="fence"></div>
-
-  <!-- Development -->
-  <section class="category">
-    <div class="container">
-      <div class="category-header">
-        <div class="category-dot dev"></div>
-        <h2 class="category-title">Development</h2>
-      </div>
-      <p class="category-desc">For hunting bugs and shipping fixes.</p>
-      <div class="skills-grid">
-
-        <div class="skill-card dev">
-          <div class="skill-card-top">
-            <span class="skill-name">bug-hunter</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">Bug Hunter</h3>
-          <p class="skill-desc">Elite bug hunter covering security vulnerability research, developer debugging, and bug operations. Reconnaissance, root cause analysis, regression prevention, and full report writing with CVSS scoring.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">security</span>
-            <span class="skill-tag">debugging</span>
-            <span class="skill-tag">OWASP</span>
-            <span class="skill-tag">triage</span>
-            <span class="skill-tag">postmortem</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md + 4 reference files</span>
-            <a class="skill-install-btn" href="downloads/bug-hunter.skill" download="bug-hunter.skill">Install</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="fence"></div>
-
-  <!-- Design & Strategy -->
-  <section class="category">
-    <div class="container">
-      <div class="category-header">
-        <div class="category-dot design"></div>
-        <h2 class="category-title">Design & Strategy</h2>
-      </div>
-      <p class="category-desc">For thinking clearly and building great interfaces.</p>
-      <div class="skills-grid">
-
-        <div class="skill-card design">
-          <div class="skill-card-top">
-            <span class="skill-name">the-algorithm</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">The Algorithm</h3>
-          <p class="skill-desc">5-step reasoning protocol. Question every requirement, delete what doesn't need to exist, simplify, then accelerate and automate. Catches bad premises before they get optimized.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">reasoning</span>
-            <span class="skill-tag">planning</span>
-            <span class="skill-tag">strategy</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/the-algorithm.skill" download="the-algorithm.skill">Install</a>
-          </div>
-        </div>
-
-        <div class="skill-card design">
-          <div class="skill-card-top">
-            <span class="skill-name">ui-ux-pro-max</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">UI/UX Pro Max</h3>
-          <p class="skill-desc">Design intelligence toolkit with searchable databases of styles, color palettes, font pairings, chart types, UX guidelines, and stack-specific best practices for 16+ frameworks. <span class="skill-provenance">Curated & combined from multiple sources, then edited.</span></p>
-          <div class="skill-tags">
-            <span class="skill-tag">UI</span>
-            <span class="skill-tag">design</span>
-            <span class="skill-tag">colors</span>
-            <span class="skill-tag">fonts</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">a11y</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md + 14 CSVs + 16 stacks + 3 scripts</span>
-            <a class="skill-install-btn" href="downloads/ui-ux-pro-max.skill" download="ui-ux-pro-max.skill">Install</a>
-          </div>
-        </div>
-
-        <div class="skill-card design">
-          <div class="skill-card-top">
-            <span class="skill-name">reflexivity-analysis</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">Reflexivity Analysis</h3>
-          <p class="skill-desc">George Soros's reflexivity framework for analyzing feedback loops between perception and reality. Spots self-fulfilling prophecies in markets, startups, politics, culture, and personal decisions.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">Soros</span>
-            <span class="skill-tag">feedback loops</span>
-            <span class="skill-tag">strategy</span>
-            <span class="skill-tag">markets</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/reflexivity-analysis.skill" download="reflexivity-analysis.skill">Install</a>
-          </div>
-        </div>
-
-        <div class="skill-card design">
-          <div class="skill-card-top">
-            <span class="skill-name">jungian-council</span>
-            <span class="skill-version">1.0.0</span>
-          </div>
-          <h3 class="skill-title">Jungian Council</h3>
-          <p class="skill-desc">Multi-perspective deliberation using Jung's 12 archetypes. Surfaces unconscious motivations, shadow dynamics, and archetypal tensions behind any decision or creative block.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">Jung</span>
-            <span class="skill-tag">archetypes</span>
-            <span class="skill-tag">shadow</span>
-            <span class="skill-tag">decisions</span>
-          </div>
-          <div class="skill-footer">
-            <span class="skill-files">SKILL.md</span>
-            <a class="skill-install-btn" href="downloads/jungian-council.skill" download="jungian-council.skill">Install</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="fence"></div>
-
-  <!-- Install Section -->
-  <section class="install-section">
-    <div class="container">
+  <section class="install">
+    <div class="wrap">
       <h2>How to install</h2>
-      <p class="subtitle">Three ways to add any skill — pick whichever fits your workflow.</p>
-      <div class="install-methods">
-        <div class="install-method">
-          <div class="install-method-num">01 — Easiest</div>
-          <h3>Upload in Cowork</h3>
-          <p>Download the .skill file, then go to Settings > Plugins > Upload plugin in the Claude desktop app.</p>
+      <p class="lede">These are <b>skills</b>, not plugins. Every file below is a zip with <code>SKILL.md</code> at its root — exactly what the Claude desktop app expects.</p>
+      <div class="steps">
+        <div class="step">
+          <b>01 — DOWNLOAD</b>
+          <h3>Grab the .skill</h3>
+          <p>Hit Install on any card. Your browser saves a single <code>.skill</code> file. Don't unzip it or rename it.</p>
         </div>
-        <div class="install-method">
-          <div class="install-method-num">02 — Claude Code</div>
-          <h3>Load with a flag</h3>
-          <p>Point Claude Code at the unzipped plugin folder and it loads automatically.</p>
-          <div class="code-block">claude --plugin-dir ./mixing-engineer</div>
+        <div class="step">
+          <b>02 — OPEN SETTINGS</b>
+          <h3>Settings › Capabilities</h3>
+          <p>In the Claude desktop app, open <code>Settings</code> then <code>Capabilities</code>. That's the skills panel — not the Plugins panel.</p>
         </div>
-        <div class="install-method">
-          <div class="install-method-num">03 — Manual</div>
-          <h3>Copy the skill folder</h3>
-          <p>Unzip the .skill file and drop the skill folder into your .claude/skills/ directory.</p>
-          <div class="code-block">unzip mixing-engineer.skill -d mixing-engineer
-cp -r mixing-engineer/skills/mixing-engineer ~/.claude/skills/</div>
+        <div class="step">
+          <b>03 — UPLOAD</b>
+          <h3>Add the skill</h3>
+          <p>Upload the file. It appears in your skill list and fires automatically whenever a conversation matches what it does.</p>
         </div>
       </div>
+      <div class="note"><b>⚠ Using Claude Code instead?</b> Unzip the file into <code>~/.claude/skills/&lt;skill-name&gt;/</code> so that <code>SKILL.md</code> sits directly inside that folder. Restart your session and it loads.</div>
     </div>
   </section>
 </main>
 
-<div class="water-border"></div>
-
+<div class="water"></div>
 <footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-left">Built by Stuart.<br>Powered by Claude.</div>
-      <div class="footer-right">stuarts-skills v1.0.0</div>
-    </div>
+  <div class="wrap">
+    <div class="pixel">BUILT BY STUART · POWERED BY CLAUDE</div>
+    <div class="pixel">stuarts-skills v2.0.0</div>
   </div>
 </footer>
 
-<div class="tree-border"></div>
-
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = document.querySelectorAll('.card');
+  if (rm || !('IntersectionObserver' in window)) {
+    cards.forEach(function(c){ c.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var i = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
+      setTimeout(function(){ e.target.classList.add('in'); }, Math.min(i,5) * 70);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  cards.forEach(function(c){ io.observe(c); });
+})();
+</script>
 </body>
 </html>
