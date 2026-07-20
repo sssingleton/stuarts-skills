@@ -1,9 +1,0 @@
-{
-  "name": "finance-expert",
-  "description": "Proactive virtual bookkeeper and financial analyst. Automates QuickBooks workflows, expense tracking, tax reminders, and monthly reporting.",
-  "version": "1.0.0",
-  "author": {
-    "name": "Stuart",
-    "email": "stuartssingleton@gmail.com"
-  }
-}
