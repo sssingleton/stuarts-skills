@@ -437,25 +437,26 @@ footer a{color:#fff}
   <section class="install">
     <div class="wrap">
       <h2>How to install</h2>
-      <p class="lede">These are <b>skills</b>, not plugins. Every file below is a zip with <code>SKILL.md</code> at its root — exactly what the Claude desktop app expects.</p>
+      <p class="lede">These are <b>skills</b>, not plugins. Each file is a zip holding one skill folder with <code>SKILL.md</code> inside — the exact layout Claude's skill uploader asks for. Works in the Claude desktop app and on claude.ai.</p>
       <div class="steps">
         <div class="step">
           <b>01 — DOWNLOAD</b>
           <h3>Grab the .skill</h3>
-          <p>Hit Install on any card. Your browser saves a single <code>.skill</code> file. Don't unzip it or rename it.</p>
+          <p>Hit Install on any card. Your browser saves a single <code>.skill</code> file. Don't unzip it.</p>
         </div>
         <div class="step">
-          <b>02 — OPEN SETTINGS</b>
-          <h3>Settings › Capabilities</h3>
-          <p>In the Claude desktop app, open <code>Settings</code> then <code>Capabilities</code>. That's the skills panel — not the Plugins panel.</p>
+          <b>02 — OPEN SKILLS</b>
+          <h3>Customize › Skills</h3>
+          <p>In Claude, open <code>Customize</code> then <code>Skills</code>. Click <code>+</code>, then <code>Create skill</code>, then <code>Upload a skill</code>.</p>
         </div>
         <div class="step">
           <b>03 — UPLOAD</b>
           <h3>Add the skill</h3>
-          <p>Upload the file. It appears in your skill list and fires automatically whenever a conversation matches what it does.</p>
+          <p>Pick the file. It shows up in your skill list, toggled on, and fires automatically whenever a conversation matches what it does.</p>
         </div>
       </div>
-      <div class="note"><b>⚠ Using Claude Code instead?</b> Unzip the file into <code>~/.claude/skills/&lt;skill-name&gt;/</code> so that <code>SKILL.md</code> sits directly inside that folder. Restart your session and it loads.</div>
+      <div class="note"><b>⚠ Upload button missing?</b> Skills need code execution. Turn on <code>Code execution and file creation</code> in <code>Settings › Capabilities</code>, then try again.</div>
+      <div class="note"><b>⚠ Using Claude Code?</b> Skills you upload in the app load in Claude Code automatically when you're signed in to the same account. To install by hand instead, run <code>unzip ~/Downloads/&lt;skill-name&gt;.skill -d ~/.claude/skills/</code> (it creates the skill's folder for you) and restart your session.</div>
     </div>
   </section>
 </main>

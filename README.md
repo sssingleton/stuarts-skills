@@ -4,8 +4,10 @@ Hand-built skills for the **Claude desktop app**. Live at https://skills.stuarts
 
 ## Format
 
-Every file in `downloads/` is a `.skill` — a zip with `SKILL.md` at its **root**.
-That is the format the Claude app's skill installer expects.
+Every file in `downloads/` is a `.skill` — a zip whose root is a single folder named
+after the skill, with `SKILL.md` inside it (`<name>.skill` → `<name>/SKILL.md`).
+That is the format Claude's skill uploader expects (Anthropic docs, Nov 2026).
+The folder name must match the `name:` field in the frontmatter.
 
 **Do not repackage these as plugins.** A `.claude-plugin/plugin.json` + `skills/<name>/`
 layout is a *Claude Code plugin*, not a skill, and the desktop app will not install it.
@@ -14,16 +16,16 @@ The April 2026 release shipped in that layout and none of the downloads worked.
 ## Install
 
 1. Download a `.skill` file.
-2. Claude desktop → **Settings › Capabilities** (not Plugins).
-3. Upload the file.
+2. Claude → **Customize › Skills** → `+` → **Create skill** → **Upload a skill**.
+3. Pick the file. (Needs Code execution on in Settings › Capabilities.)
 
-Claude Code users: unzip into `~/.claude/skills/<skill-name>/` so `SKILL.md` sits
-directly inside that folder.
+Claude Code: skills uploaded in the app sync when signed in to the same account.
+Manual install: `unzip <name>.skill -d ~/.claude/skills/` (the zip already holds the folder).
 
 ## Contents
 
-21 skills across 6 categories — music industry, business & money, development,
-thinking & strategy, focus & mind, knowledge & memory.
+16 skills across 5 categories — knowledge & memory, focus & mind,
+thinking & strategy, development, music industry.
 
 Only skills authored by Stuart are published here. Skills built on third-party
 engines or catalogs (ui-ux-pro-max, public-apis, marketing-seo, web-fetch-tool)
@@ -31,9 +33,9 @@ are deliberately excluded.
 
 ## Rebuilding a package
 
-    cd <skill-source-folder>
-    zip -r9 ../downloads/<skill-name>.skill . -x '.*' '*/.*'
+    cd <parent-of-skill-folder>
+    zip -r9 <repo>/downloads/<skill-name>.skill <skill-name> -x '*/.*'
 
-Verify before shipping: the zip must list `SKILL.md` at the root, contain no
+Verify before shipping: `unzip -l` must show `<skill-name>/SKILL.md`, contain no
 `.DS_Store` or `__MACOSX`, and every `references/...` path mentioned in `SKILL.md`
 must actually exist in the archive.

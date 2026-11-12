@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .wtest
 index-v1-backup.html
+.vercel
