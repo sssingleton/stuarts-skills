@@ -1,9 +1,0 @@
-{
-  "name": "music-marketing-genius",
-  "description": "Full-stack music marketing advisor for release strategy, fan growth, playlist pitching, social media, and artist branding.",
-  "version": "1.0.0",
-  "author": {
-    "name": "Stuart",
-    "email": "stuartssingleton@gmail.com"
-  }
-}

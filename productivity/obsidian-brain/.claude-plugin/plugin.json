@@ -1,9 +1,0 @@
-{
-  "name": "obsidian-brain",
-  "description": "Obsidian vault co-pilot that reads, writes, links, and organizes notes using a second-brain methodology.",
-  "version": "1.0.0",
-  "author": {
-    "name": "Stuart",
-    "email": "stuartssingleton@gmail.com"
-  }
-}

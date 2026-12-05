@@ -39,3 +39,11 @@ are deliberately excluded.
 Verify before shipping: `unzip -l` must show `<skill-name>/SKILL.md`, contain no
 `.DS_Store` or `__MACOSX`, and every `references/...` path mentioned in `SKILL.md`
 must actually exist in the archive.
+
+## Before publishing: privacy pass
+
+The account copies of these skills are tuned to Stuart's own setup. Public copies must not
+carry personal details. Before shipping a package, strip: absolute paths or folder layouts
+from his machines, machine names, email addresses, backend project IDs, function names and
+schemas, agent names, and anyone else's name. Replace a hardcoded path with a placeholder
+such as `<YOUR VAULT ROOT>`.
