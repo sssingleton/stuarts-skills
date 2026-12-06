@@ -47,3 +47,6 @@ carry personal details. Before shipping a package, strip: absolute paths or fold
 from his machines, machine names, email addresses, backend project IDs, function names and
 schemas, agent names, and anyone else's name. Replace a hardcoded path with a placeholder
 such as `<YOUR VAULT ROOT>`.
+
+## Share card
+`og-skills.png` (1200x630) is the link preview. To regenerate: edit `_og_build/card.html`, run `npm i @fontsource/press-start-2p @fontsource/vt323` inside `_og_build`, then `python3 render.py` from that folder. If the design changes, save it under a new name (`og-skills-v2.png`) and update the meta tags, because chat apps cache previews by URL.

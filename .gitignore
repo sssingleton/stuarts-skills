@@ -5,3 +5,4 @@ __pycache__/
 .wtest
 index-v1-backup.html
 .vercel
+node_modules/
