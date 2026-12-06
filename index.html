@@ -209,6 +209,38 @@ footer a{color:#fff}
   .card{opacity:1!important;transform:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ══════════ PLAYABLE KID + SECRET WELL ══════════ */
+.kid{position:absolute;left:-40px;bottom:18px;width:20px;height:28px;z-index:3;pointer-events:none}
+.kid-sprite{display:block;width:100%;height:100%;background-size:100% 100%;image-rendering:pixelated;transform-origin:50% 100%}
+.kid.left .kid-sprite{transform:scaleX(-1)}
+.kid::after{content:'';position:absolute;left:3px;right:3px;bottom:-4px;height:4px;background:rgba(24,48,24,.22)}
+.kid.air::after,.kid.roam::after{display:none}
+.kid.sink .kid-sprite{transform:translateY(14px) scaleY(0);transition:transform .35s steps(5,end)}
+.kid.roam{z-index:45;bottom:auto}
+.kid-bubble{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.4;white-space:nowrap;color:var(--ink);
+  background:#fff;border:3px solid var(--ink);padding:6px 8px;box-shadow:3px 3px 0 var(--shadow)}
+.kid-bubble::after{content:'';position:absolute;top:100%;left:50%;margin-left:-4px;width:8px;height:6px;background:var(--ink);
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.kid-bubble[hidden]{display:none}
+.town.playing{cursor:pointer}
+.well{position:absolute;bottom:12px;left:72%;width:40px;height:26px;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#9aa0a6 0 10px,#868c93 10px 12px);
+  border:var(--px) solid var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.well::before{content:'';position:absolute;left:2px;right:2px;top:2px;height:6px;background:#183018;
+  box-shadow:inset 0 2px 0 #2068c0}
+.card.stood{transform:translateY(-6px)!important;outline:var(--px) solid #ffe98a;outline-offset:2px;
+  box-shadow:0 12px 0 var(--wall-dark),0 12px 0 var(--px) var(--ink),8px 16px 0 var(--shadow)}
+.kid-pad{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;
+  display:flex;gap:8px;touch-action:none;-webkit-user-select:none;user-select:none}
+.kid-pad[hidden]{display:none}
+.kid-pad button{width:56px;height:56px;font-family:'Press Start 2P',monospace;font-size:16px;color:#fff;
+  background:var(--grass-darker);border:var(--px) solid var(--ink);box-shadow:0 var(--px) 0 var(--ink);
+  -webkit-tap-highlight-color:transparent;touch-action:none}
+.kid-pad button:active,.kid-pad button.on{transform:translateY(var(--px));box-shadow:none;background:var(--tree)}
+.kid-pad .x{width:40px;background:var(--roof);font-size:12px}
+@media(prefers-reduced-motion:reduce){.kid.sink .kid-sprite{transition:none!important}}
 </style>
 </head>
 <body>
@@ -223,7 +255,6 @@ footer a{color:#fff}
     <i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i><i class="tree"></i>
   </div>
   <div class="path"></div>
-  <div class="walker"><span></span></div>
 
   <header class="hero">
     <div class="wrap">
@@ -499,6 +530,269 @@ footer a{color:#fff}
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   cards.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+/* Playable kid. Walk the town with arrows/WASD (or tap the town on a phone).
+   Secret: press down while standing on the well to drop into the page. The water brings you home. */
+(function(){
+  var town = document.querySelector('.town');
+  if (!town || !window.requestAnimationFrame) return;
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = matchMedia('(pointer: coarse)').matches;
+  var root = document.documentElement;
+  var W = 20, H = 28, GROUND = 18;
+
+  var PAL = {C:'#2c3e70', S:'#d8a070', E:'#183018', R:'#c04848', B:'#2c3e70', K:'#183018'};
+  function sprite(rows){
+    var r = '';
+    rows.forEach(function(row, y){
+      for (var x = 0; x < row.length; x++) {
+        var c = PAL[row[x]];
+        if (c) r += '<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+c+'"/>';
+      }
+    });
+    return 'url("data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" shape-rendering="crispEdges">' + r + '</svg>') + '")';
+  }
+  var head = ['.CCC.', '.SSE.', '.SSS.', 'RRRRR', '.RRR.'];
+  var FRAMES = [sprite(head.concat(['.B.B.', '.K.K.'])), sprite(head.concat(['.B.B.', 'K...K']))];
+
+  var kid = document.createElement('div');
+  kid.className = 'kid';
+  kid.setAttribute('aria-hidden', 'true');
+  kid.innerHTML = '<i class="kid-sprite"></i><span class="kid-bubble" hidden></span>';
+  var spr = kid.firstChild, bub = kid.lastChild;
+  var well = document.createElement('div');
+  well.className = 'well';
+  well.setAttribute('aria-hidden', 'true');
+  town.appendChild(well);
+  town.appendChild(kid);
+
+  var pad = document.createElement('div');
+  pad.className = 'kid-pad';
+  pad.hidden = true;
+  pad.innerHTML = '<button data-k="l" aria-label="Walk left">◀</button><button data-k="jump" aria-label="Jump">▲</button>' +
+    '<button data-k="down" aria-label="Down">▼</button><button data-k="r" aria-label="Walk right">▶</button>' +
+    '<button class="x" data-k="x" aria-label="Stop playing">✕</button>';
+  document.body.appendChild(pad);
+
+  var mode = 'town', engaged = false, keys = {};
+  var x = -30, y = 0, vy = 0, onGround = true, face = 1;
+  var standing = null, dropFrom = null, dropUntil = 0, hintTimer = 0, bubbleFor = null;
+  var graceUntil = 0;
+  var PLAT_SEL = '.card, .cat-head h2, .install h2, .step, .note, .water';
+  var platEls = [].slice.call(document.querySelectorAll(PLAT_SEL));
+  var water = document.querySelector('.water');
+
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+  function townVisible(){ var r = town.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight; }
+  function say(text){ if (text) { bub.textContent = text; bub.hidden = false; } else bub.hidden = true; }
+
+  function engage(){
+    if (engaged) return;
+    engaged = true;
+    town.classList.add('playing');
+    clearTimeout(hintTimer);
+    if (mode === 'town' && x < 0) x = 12;
+    if (coarse) { pad.hidden = false; say(''); }
+    else { say('← → ↑'); hintTimer = setTimeout(function(){ if (mode === 'town') say(''); }, 2200); }
+  }
+  function disengage(){
+    engaged = false; keys = {};
+    town.classList.remove('playing');
+    pad.hidden = true; say('');
+    [].forEach.call(pad.querySelectorAll('.on'), function(b){ b.classList.remove('on'); });
+  }
+
+  var KEY = {ArrowLeft:'l', a:'l', A:'l', ArrowRight:'r', d:'r', D:'r',
+             ArrowUp:'jump', w:'jump', W:'jump', ' ':'jump', ArrowDown:'down', s:'down', S:'down'};
+  addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'Escape') { if (mode === 'explore') goHome(); else disengage(); return; }
+    var k = KEY[e.key];
+    if (!k) return;
+    if (!engaged) {
+      if (mode === 'town' && (k === 'l' || k === 'r') && townVisible()) engage();
+      else return;
+    }
+    e.preventDefault();
+    if (k === 'jump' || k === 'down') { if (!e.repeat) keys[k] = true; }
+    else keys[k] = true;
+  });
+  addEventListener('keyup', function(e){
+    var k = KEY[e.key];
+    if (k === 'l' || k === 'r') keys[k] = false;
+  });
+  addEventListener('blur', function(){ keys.l = keys.r = false; });
+
+  town.addEventListener('pointerdown', function(e){
+    if (e.target.closest && e.target.closest('a, button, .plaque')) return;
+    engage();
+  });
+
+  function padUp(b){ if (!b) return; b.classList.remove('on'); var k = b.getAttribute('data-k'); if (k === 'l' || k === 'r') keys[k] = false; }
+  pad.addEventListener('pointerdown', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    e.preventDefault();
+    var k = b.getAttribute('data-k');
+    if (k === 'x') { if (mode === 'explore') goHome(); disengage(); return; }
+    b.classList.add('on');
+    try { b.setPointerCapture(e.pointerId); } catch (_) {}
+    keys[k] = true;
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){
+    pad.addEventListener(ev, function(e){ padUp(e.target.closest && e.target.closest('button')); });
+  });
+  pad.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  function wellX(){ return well.offsetLeft + well.offsetWidth / 2; }
+
+  function sink(then){
+    mode = 'busy';
+    kid.classList.add('sink');
+    say('');
+    setTimeout(function(){ kid.classList.remove('sink'); then(); }, rm ? 60 : 380);
+  }
+
+  function intoPage(){
+    var tr = town.getBoundingClientRect();
+    var docX = tr.left + scrollX + x;
+    var docY = tr.bottom + scrollY + 24;
+    document.body.appendChild(kid);
+    kid.classList.add('roam', 'air');
+    kid.style.bottom = '';
+    root.style.scrollBehavior = 'auto';
+    x = docX; y = docY; vy = 2; onGround = false; standing = null;
+    mode = 'explore';
+  }
+
+  function goHome(){
+    sink(function(){
+      setStood(null);
+      town.appendChild(kid);
+      kid.classList.remove('roam');
+      kid.style.top = '';
+      x = wellX() - W / 2; y = 0; vy = -11; onGround = false;
+      root.style.scrollBehavior = '';
+      scrollTo({top: 0, behavior: rm ? 'auto' : 'smooth'});
+      graceUntil = performance.now() + 2500;
+      mode = 'town';
+    });
+  }
+
+  function setStood(el){
+    if (el === bubbleFor) return;
+    if (bubbleFor && bubbleFor.classList) bubbleFor.classList.remove('stood');
+    bubbleFor = el;
+    if (!el) { say(''); return; }
+    if (el.classList.contains('card')) {
+      el.classList.add('stood');
+      var t = el.querySelector('.card-title');
+      say(t ? t.textContent : '');
+    } else if (el === water) say('▼ home');
+    else say('');
+  }
+
+  function plats(){
+    var sx = scrollX, sy = scrollY, out = [];
+    for (var i = 0; i < platEls.length; i++) {
+      var r = platEls[i].getBoundingClientRect();
+      if (r.width) out.push({el: platEls[i], l: r.left + sx, r: r.right + sx, t: r.top + sy});
+    }
+    return out;
+  }
+
+  function frame(walking, air){
+    var f = air ? FRAMES[1] : walking ? FRAMES[Math.floor(Math.abs(x) / 9) % 2] : FRAMES[0];
+    if (spr._f !== f) { spr.style.backgroundImage = f; spr._f = f; }
+    kid.classList.toggle('left', face < 0);
+    kid.classList.toggle('air', air);
+  }
+
+  function townStep(dt){
+    var tw = town.clientWidth, dir;
+    if (engaged) dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    else dir = rm ? 0 : 1;
+    var speed = engaged ? 3.2 : 0.9;
+    if (dir) face = dir;
+    x += dir * speed * dt;
+    if (engaged) x = clamp(x, 0, tw - W);
+    else if (x > tw + 30) x = -30;
+    if (keys.jump) { keys.jump = false; if (onGround) { vy = -10; onGround = false; } }
+    if (!onGround) {
+      vy += 0.55 * dt; y -= vy * dt;
+      if (y <= 0) { y = 0; vy = 0; onGround = true; }
+    }
+    if (keys.down) {
+      keys.down = false;
+      if (onGround && Math.abs(x + W / 2 - wellX()) < 18) { sink(intoPage); return; }
+    }
+    if (engaged && performance.now() > graceUntil && !townVisible()) disengage();
+    kid.style.left = x + 'px';
+    kid.style.bottom = (GROUND + y) + 'px';
+    frame(dir !== 0, !onGround);
+  }
+
+  function exploreStep(dt, now){
+    var dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    if (dir) face = dir;
+    x = clamp(x + dir * 3.6 * dt, 4, root.clientWidth - W - 4);
+    if (keys.jump) { keys.jump = false; if (onGround) { vy = -12; onGround = false; standing = null; } }
+    if (keys.down) {
+      keys.down = false;
+      if (onGround) {
+        if (standing === water) { goHome(); return; }
+        dropFrom = standing; dropUntil = now + 260; onGround = false; standing = null;
+      }
+    }
+    var prevB = y + H;
+    vy = Math.min(vy + 0.6 * dt, 14);
+    y += vy * dt;
+    var newB = y + H, land = null;
+    if (vy >= 0) {
+      var ps = plats();
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        if (p.el === dropFrom && now < dropUntil) continue;
+        if (x + W <= p.l + 4 || x >= p.r - 4) continue;
+        var tol = p.el === standing ? 12 : 1;
+        if (prevB <= p.t + tol && newB >= p.t && (!land || p.t < land.t)) land = p;
+      }
+    }
+    if (land) { y = land.t - H; vy = 0; onGround = true; standing = land.el; }
+    else { onGround = false; standing = null; }
+    setStood(onGround ? standing : null);
+
+    var sy = scrollY, vh = innerHeight, sc = y - sy, target = sy;
+    if (sc > vh * 0.6) target = y - vh * 0.6;
+    else if (sc < vh * 0.3) target = y - vh * 0.3;
+    if (Math.abs(target - sy) > 0.5) scrollTo(scrollX, sy + (target - sy) * 0.18);
+
+    kid.style.left = x + 'px';
+    kid.style.top = y + 'px';
+    frame(dir !== 0, !onGround);
+  }
+
+  var last = 0;
+  function loop(now){
+    var dt = last ? Math.min(2, (now - last) / 16.67) : 1;
+    last = now;
+    if (mode === 'town') townStep(dt);
+    else if (mode === 'explore') exploreStep(dt, now);
+    requestAnimationFrame(loop);
+  }
+  frame(false, false);
+  requestAnimationFrame(loop);
+
+  hintTimer = setTimeout(function(){
+    if (!engaged && mode === 'town' && townVisible()) {
+      say(coarse ? 'tap to play' : '← → to play');
+      hintTimer = setTimeout(function(){ if (!engaged) say(''); }, 4000);
+    }
+  }, 1800);
 })();
 </script>
 </body>
