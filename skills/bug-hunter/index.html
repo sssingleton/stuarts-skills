@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug Hunter: Find it, fix it, keep it fixed</title>
+<meta name="description" content="Find it, fix it, keep it fixed. A free skill for Claude.">
+<link rel="canonical" href="https://skills.stuartsingleton.com/skills/bug-hunter/">
+<meta name="theme-color" content="#58a048">
+<meta property="og:site_name" content="Stuart's Skills">
+<meta property="og:title" content="Bug Hunter: Find it, fix it, keep it fixed">
+<meta property="og:description" content="Find it, fix it, keep it fixed. A free skill for Claude.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.stuartsingleton.com/skills/bug-hunter/">
+<meta property="og:image" content="https://skills.stuartsingleton.com/og/bug-hunter-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel-art card for the Bug Hunter skill">
+<meta property="og:video" content="https://skills.stuartsingleton.com/og/bug-hunter-v1.mp4">
+<meta property="og:video:secure_url" content="https://skills.stuartsingleton.com/og/bug-hunter-v1.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bug Hunter: Find it, fix it, keep it fixed">
+<meta name="twitter:description" content="Find it, fix it, keep it fixed. A free skill for Claude.">
+<meta name="twitter:image" content="https://skills.stuartsingleton.com/og/bug-hunter-v1.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2358a048'/><rect x='4' y='4' width='8' height='8' fill='%2388c070'/><rect x='20' y='4' width='8' height='8' fill='%2388c070'/><rect x='12' y='12' width='8' height='8' fill='%23f0f0f0'/><rect x='4' y='20' width='24' height='8' fill='%23c07038'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill.css">
+</head>
+<body class="dev">
+<header class="sky"><div class="wrap">
+  <a class="back" href="/#dev">◀ All skills</a>
+  <div class="plaque">
+    <div class="eyebrow">Development</div>
+    <h1>Bug Hunter</h1>
+    <p class="tagline">Find it, fix it, keep it fixed</p>
+    <div class="actions">
+      <a class="btn" href="/downloads/bug-hunter.skill" download="bug-hunter.skill">Install · 27 KB</a>
+      <button class="btn alt" id="share" type="button" data-title="Bug Hunter" data-url="https://skills.stuartsingleton.com/skills/bug-hunter/">Share this skill</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="box"><h2>What it does</h2><p>Security hunting and developer debugging in one skill. OWASP classes, CVSS scoring, root-cause discipline, and postmortems that find the system failure instead of a person to blame.</p>
+    <div class="tags"><span class="tag">OWASP</span><span class="tag">debugging</span><span class="tag">CVSS</span><span class="tag">postmortem</span></div></section>
+  <section class="box"><h2>How it works</h2><p>Paste an error or describe what broke. It hunts the root cause, fixes it and adds a guard against a repeat.</p></section>
+  <section class="box"><h2>Try saying</h2><ul class="say"><li>My app is broken</li><li>Review this for security holes</li><li>Why is this test flaky?</li></ul></section>
+  <section class="box"><h2>Install</h2><ol><li>Download the <code>.skill</code> file. Don't unzip it.</li><li>In Claude open <code>Customize</code> then <code>Skills</code>.</li><li>Click <code>+</code>, <code>Create skill</code>, <code>Upload a skill</code>, and pick the file.</li></ol>
+    <p class="small">Greyed out? Rename it to <code>.zip</code>. No upload button? Turn on code execution in <code>Settings › Capabilities</code>.</p></section>
+  <section class="box"><h2>In the box</h2><ul class="files"><li>references/bug-operations.md</li><li>references/developer-debugging.md</li><li>references/security-hunting.md</li><li>references/tools-database.md</li><li>SKILL.md</li><li>evals/evals.json</li></ul></section>
+  
+  <nav class="more"><h2>More like this</h2><a href="/skills/game-design/">Game Design</a><a href="/skills/3d-printing-design/">3D Printing Design</a><a href="/skills/obsidian-brain/">Obsidian Brain</a></nav>
+</main>
+<footer>BUILT BY STUART · POWERED BY CLAUDE</footer>
+<script>
+document.getElementById('share').onclick=async function(){
+  var b=this,d={title:b.dataset.title,url:b.dataset.url};
+  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(d.url);b.textContent='Link copied!'}catch(e){prompt('Copy this link',d.url)}
+};
+</script>
+</body>
+</html>

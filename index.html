@@ -12,14 +12,18 @@
 <meta property="og:description" content="17 hand-built skills for the Claude app. Free to download, drop in, done.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skills.stuartsingleton.com/">
-<meta property="og:image" content="https://skills.stuartsingleton.com/og-skills.png">
+<meta property="og:image" content="https://skills.stuartsingleton.com/og/home-v1.png">
+<meta property="og:video" content="https://skills.stuartsingleton.com/og/home-v1.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stuart's Skills: 17 free skills for Claude, shown on a pixel-art sign in a sunny town">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stuart's Skills — Skills for Claude">
 <meta name="twitter:description" content="17 hand-built skills for the Claude app. Free to download, drop in, done.">
-<meta name="twitter:image" content="https://skills.stuartsingleton.com/og-skills.png">
+<meta name="twitter:image" content="https://skills.stuartsingleton.com/og/home-v1.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2358a048'/><rect x='4' y='4' width='8' height='8' fill='%2388c070'/><rect x='20' y='4' width='8' height='8' fill='%2388c070'/><rect x='12' y='12' width='8' height='8' fill='%23f0f0f0'/><rect x='4' y='20' width='24' height='8' fill='%23c07038'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,6 +234,9 @@ footer a{color:#fff}
   border:var(--px) solid var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .well::before{content:'';position:absolute;left:2px;right:2px;top:2px;height:6px;background:#183018;
   box-shadow:inset 0 2px 0 #2068c0}
+.card{cursor:pointer}
+.card-title a{color:inherit;text-decoration:none}
+.learn{display:block;font-size:19px;color:var(--grass-darker);text-decoration:underline;margin:2px 0 6px}
 .card.stood{transform:translateY(-6px)!important;outline:var(--px) solid #ffe98a;outline-offset:2px;
   box-shadow:0 12px 0 var(--wall-dark),0 12px 0 var(--px) var(--ink),8px 16px 0 var(--shadow)}
 .kid-pad{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;
@@ -283,7 +290,8 @@ footer a{color:#fff}
       <div class="grid">
         <article class="card brain" tabindex="0">
           <div class="card-top"><span class="slug">obsidian-brain</span><span class="size">15 KB</span></div>
-          <h3 class="card-title">Obsidian Brain</h3>
+          <h3 class="card-title"><a href="skills/obsidian-brain/">Obsidian Brain</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Turns an Obsidian vault into Claude&#x27;s working memory. Projects, threads, decisions and constraints — with templates, linking discipline, weekly reviews and duplicate-vault detection.</p>
           <div class="tags"><span class="tag">Obsidian</span><span class="tag">MOCs</span><span class="tag">reviews</span><span class="tag">templates</span></div>
           <div class="card-foot">
@@ -293,7 +301,8 @@ footer a{color:#fff}
         </article>
         <article class="card brain" tabindex="0">
           <div class="card-top"><span class="slug">self-learning</span><span class="size">9 KB</span></div>
-          <h3 class="card-title">Self Learning</h3>
+          <h3 class="card-title"><a href="skills/self-learning/">Self Learning</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Claude gets measurably smarter each session. Records pitfalls, strategies and verified solutions into a durable playbook it reads before acting — so the same mistake never costs you twice.</p>
           <div class="tags"><span class="tag">playbook</span><span class="tag">memory</span><span class="tag">heartbeat</span></div>
           <div class="card-foot">
@@ -303,7 +312,8 @@ footer a{color:#fff}
         </article>
         <article class="card brain" tabindex="0">
           <div class="card-top"><span class="slug">llm-wiki</span><span class="size">36 KB</span></div>
-          <h3 class="card-title">LLM Wiki</h3>
+          <h3 class="card-title"><a href="skills/llm-wiki/">LLM Wiki</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">A compounding knowledge wiki. Ingests articles, PDFs and transcripts, extracts linked concept atoms, flags contradictions, and gets richer with every source instead of piling up unread.</p>
           <div class="tags"><span class="tag">Zettelkasten</span><span class="tag">ingest</span><span class="tag">glossary</span></div>
           <div class="card-foot">
@@ -321,7 +331,8 @@ footer a{color:#fff}
       <div class="grid">
         <article class="card mind" tabindex="0">
           <div class="card-top"><span class="slug">executive-function</span><span class="size">12 KB</span></div>
-          <h3 class="card-title">Executive Function</h3>
+          <h3 class="card-title"><a href="skills/executive-function/">Executive Function</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">For stuck, scattered, overwhelmed or frozen. Shatters task paralysis into the smallest possible physical next action — plus dopamine menus, body doubling and context-switch bridges.</p>
           <div class="tags"><span class="tag">ADHD</span><span class="tag">paralysis</span><span class="tag">focus</span><span class="tag">body double</span></div>
           <div class="card-foot">
@@ -331,7 +342,8 @@ footer a{color:#fff}
         </article>
         <article class="card mind" tabindex="0">
           <div class="card-top"><span class="slug">mood-stabilizer</span><span class="size">14 KB</span></div>
-          <h3 class="card-title">Mood Stabilizer</h3>
+          <h3 class="card-title"><a href="skills/mood-stabilizer/">Mood Stabilizer</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Primes Claude&#x27;s reasoning before demanding work. Activates calm, rigorous thinking and suppresses sycophancy and performative enthusiasm — based on published emotion vector research.</p>
           <div class="tags"><span class="tag">priming</span><span class="tag">rigour</span><span class="tag">anti-sycophancy</span></div>
           <div class="card-foot">
@@ -349,7 +361,8 @@ footer a{color:#fff}
       <div class="grid">
         <article class="card think" tabindex="0">
           <div class="card-top"><span class="slug">the-algorithm</span><span class="size">2 KB</span></div>
-          <h3 class="card-title">The Algorithm</h3>
+          <h3 class="card-title"><a href="skills/the-algorithm/">The Algorithm</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Musk&#x27;s five-step protocol as a pre-flight wrapper. Question the requirement, delete the part, simplify, accelerate, automate — run before execution, so you don&#x27;t build the wrong thing beautifully.</p>
           <div class="tags"><span class="tag">first principles</span><span class="tag">simplify</span><span class="tag">audit</span></div>
           <div class="card-foot">
@@ -359,7 +372,8 @@ footer a{color:#fff}
         </article>
         <article class="card think" tabindex="0">
           <div class="card-top"><span class="slug">premortem</span><span class="size">16 KB</span></div>
-          <h3 class="card-title">Premortem</h3>
+          <h3 class="card-title"><a href="skills/premortem/">Premortem</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Assume the plan already failed, then work backwards to why. Red-teams launches, roadmaps and architectures before you commit — and offers one when you&#x27;re about to sink real time or money into a plan.</p>
           <div class="tags"><span class="tag">red team</span><span class="tag">risk</span><span class="tag">pre-mortem</span></div>
           <div class="card-foot">
@@ -369,7 +383,8 @@ footer a{color:#fff}
         </article>
         <article class="card think" tabindex="0">
           <div class="card-top"><span class="slug">jungian-council</span><span class="size">5 KB</span></div>
-          <h3 class="card-title">Jungian Council</h3>
+          <h3 class="card-title"><a href="skills/jungian-council/">Jungian Council</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Jung&#x27;s twelve archetypes as a deliberation panel, with shadow analysis and individuation. Surfaces the motive underneath the decision, not just the logic on top of it.</p>
           <div class="tags"><span class="tag">archetypes</span><span class="tag">shadow</span><span class="tag">Jung</span></div>
           <div class="card-foot">
@@ -379,7 +394,8 @@ footer a{color:#fff}
         </article>
         <article class="card think" tabindex="0">
           <div class="card-top"><span class="slug">reflexivity-analysis</span><span class="size">6 KB</span></div>
-          <h3 class="card-title">Reflexivity Analysis</h3>
+          <h3 class="card-title"><a href="skills/reflexivity-analysis/">Reflexivity Analysis</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Soros&#x27;s reflexivity framework applied to any system with thinking participants. Finds the feedback loops between perception and reality — where bubbles form and narratives outrun fundamentals.</p>
           <div class="tags"><span class="tag">feedback loops</span><span class="tag">bubbles</span><span class="tag">Soros</span></div>
           <div class="card-foot">
@@ -389,7 +405,8 @@ footer a{color:#fff}
         </article>
         <article class="card think" tabindex="0">
           <div class="card-top"><span class="slug">prompt-translator</span><span class="size">3 KB</span></div>
-          <h3 class="card-title">Prompt Translator</h3>
+          <h3 class="card-title"><a href="skills/prompt-translator/">Prompt Translator</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Ramble your idea and get back the prompt a pro in the field would write, with the idea intact and the expert words explained. Based on the reframe, sharpen and in-your-own-words skills in <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">pstack by Lauren Tan (@poteto)</a>, MIT, and her ramble-first tip on an xQc stream.</p>
           <div class="tags"><span class="tag">prompting</span><span class="tag">vocabulary</span><span class="tag">voice</span></div>
           <div class="card-foot">
@@ -407,7 +424,8 @@ footer a{color:#fff}
       <div class="grid">
         <article class="card dev" tabindex="0">
           <div class="card-top"><span class="slug">bug-hunter</span><span class="size">27 KB</span></div>
-          <h3 class="card-title">Bug Hunter</h3>
+          <h3 class="card-title"><a href="skills/bug-hunter/">Bug Hunter</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Security hunting and developer debugging in one skill. OWASP classes, CVSS scoring, root-cause discipline, and postmortems that find the system failure instead of a person to blame.</p>
           <div class="tags"><span class="tag">OWASP</span><span class="tag">debugging</span><span class="tag">CVSS</span><span class="tag">postmortem</span></div>
           <div class="card-foot">
@@ -417,7 +435,8 @@ footer a{color:#fff}
         </article>
         <article class="card dev" tabindex="0">
           <div class="card-top"><span class="slug">game-design</span><span class="size">28 KB</span></div>
-          <h3 class="card-title">Game Design</h3>
+          <h3 class="card-title"><a href="skills/game-design/">Game Design</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Design, tune and ship browser games. Core loops, difficulty curves, bar-locked Web Audio, leaderboards — plus the nine recurring bugs already solved so you never pay for them twice.</p>
           <div class="tags"><span class="tag">Canvas 2D</span><span class="tag">audio</span><span class="tag">difficulty</span><span class="tag">leaderboards</span></div>
           <div class="card-foot">
@@ -427,7 +446,8 @@ footer a{color:#fff}
         </article>
         <article class="card dev" tabindex="0">
           <div class="card-top"><span class="slug">3d-printing-design</span><span class="size">76 KB</span></div>
-          <h3 class="card-title">3D Printing Design</h3>
+          <h3 class="card-title"><a href="skills/3d-printing-design/">3D Printing Design</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Design-for-additive co-pilot for FDM. Wall thickness, overhangs, tolerances, orientation, part splitting — plus a geometry pre-flight and a headless slicer check that report real print time, grams and warnings before you waste six hours.</p>
           <div class="tags"><span class="tag">FDM</span><span class="tag">OpenSCAD</span><span class="tag">STL check</span><span class="tag">Bambu</span></div>
           <div class="card-foot">
@@ -445,7 +465,8 @@ footer a{color:#fff}
       <div class="grid">
         <article class="card music" tabindex="0">
           <div class="card-top"><span class="slug">mixing-engineer</span><span class="size">20 KB</span></div>
-          <h3 class="card-title">Mixing Engineer</h3>
+          <h3 class="card-title"><a href="skills/mixing-engineer/">Mixing Engineer</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Mix and master advice that actually commits to an answer. EQ moves, compression settings, vocal chains, gain staging, bus processing, plugin picks by name, and full session templates by genre.</p>
           <div class="tags"><span class="tag">EQ</span><span class="tag">compression</span><span class="tag">vocals</span><span class="tag">mastering</span></div>
           <div class="card-foot">
@@ -455,7 +476,8 @@ footer a{color:#fff}
         </article>
         <article class="card music" tabindex="0">
           <div class="card-top"><span class="slug">music-lawyer</span><span class="size">29 KB</span></div>
-          <h3 class="card-title">Music Lawyer</h3>
+          <h3 class="card-title"><a href="skills/music-lawyer/">Music Lawyer</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Entertainment attorney in a file. Reviews and redlines contracts, explains copyright and royalty structures, sample clearance, producer points, and what a fair deal actually looks like.</p>
           <div class="tags"><span class="tag">contracts</span><span class="tag">copyright</span><span class="tag">royalties</span><span class="tag">splits</span></div>
           <div class="card-foot">
@@ -465,7 +487,8 @@ footer a{color:#fff}
         </article>
         <article class="card music" tabindex="0">
           <div class="card-top"><span class="slug">music-marketing-genius</span><span class="size">6 KB</span></div>
-          <h3 class="card-title">Music Marketing Genius</h3>
+          <h3 class="card-title"><a href="skills/music-marketing-genius/">Music Marketing Genius</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Career-making manager plus digital marketer. Release strategy, fanbase growth, playlist pitching, bios and EPKs. Built on one belief: 100 true fans beat 10,000,000 passive streams.</p>
           <div class="tags"><span class="tag">releases</span><span class="tag">fanbase</span><span class="tag">playlists</span><span class="tag">EPK</span></div>
           <div class="card-foot">
@@ -475,7 +498,8 @@ footer a{color:#fff}
         </article>
         <article class="card music" tabindex="0">
           <div class="card-top"><span class="slug">neuro-editor</span><span class="size">35 KB</span></div>
-          <h3 class="card-title">Neuro Editor</h3>
+          <h3 class="card-title"><a href="skills/neuro-editor/">Neuro Editor</a></h3>
+          <span class="learn">Learn more ▸</span>
           <p class="card-desc">Video editing through attention science. Hook design, cut timing, b-roll, J and L cuts and scroll-stopping structure for Reels, Shorts, TikTok and YouTube — grounded in how attention actually works.</p>
           <div class="tags"><span class="tag">retention</span><span class="tag">hooks</span><span class="tag">pacing</span><span class="tag">shorts</span></div>
           <div class="card-foot">
@@ -524,6 +548,16 @@ footer a{color:#fff}
 </footer>
 
 <script>
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.card');
+  if(!c||e.target.closest('a,button')||String(getSelection()))return;
+  location.href=c.querySelector('.card-title a').href;
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('card'))location.href=e.target.querySelector('.card-title a').href;
+});
+</script>
+<script>
 (function(){
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards = document.querySelectorAll('.card');
@@ -544,7 +578,8 @@ footer a{color:#fff}
 </script>
 <script>
 /* Playable kid. Walk the town with arrows/WASD (or tap the town on a phone).
-   Secret: press down while standing on the well to drop into the page. The water brings you home. */
+   Secret: press down while standing on the well to drop into the page.
+   Way back: jump again in mid-air, and keep jumping against any card to climb it. The top (or the water) is home. */
 (function(){
   var town = document.querySelector('.town');
   if (!town || !window.requestAnimationFrame) return;
@@ -590,7 +625,7 @@ footer a{color:#fff}
   var mode = 'town', engaged = false, keys = {};
   var x = -30, y = 0, vy = 0, onGround = true, face = 1;
   var standing = null, dropFrom = null, dropUntil = 0, hintTimer = 0, bubbleFor = null;
-  var graceUntil = 0;
+  var graceUntil = 0, airJumps = 1;
   var PLAT_SEL = '.card, .cat-head h2, .install h2, .step, .note, .water';
   var platEls = [].slice.call(document.querySelectorAll(PLAT_SEL));
   var water = document.querySelector('.water');
@@ -675,7 +710,8 @@ footer a{color:#fff}
     kid.classList.add('roam', 'air');
     kid.style.bottom = '';
     root.style.scrollBehavior = 'auto';
-    x = docX; y = docY; vy = 2; onGround = false; standing = null;
+    x = docX; y = docY; vy = 2; onGround = false; standing = null; airJumps = 1;
+    hintTimer = setTimeout(function(){ if (mode === 'explore') { say('▲▲ to climb'); setTimeout(function(){ if (bub.textContent === '▲▲ to climb') say(''); }, 3500); } }, 900);
     mode = 'explore';
   }
 
@@ -704,6 +740,15 @@ footer a{color:#fff}
       say(t ? t.textContent : '');
     } else if (el === water) say('▼ home');
     else say('');
+  }
+
+  // is the kid's body against a card? then every press climbs higher
+  function onWall(){
+    var sx = scrollX, sy = scrollY;
+    return [].some.call(document.querySelectorAll('.card'), function(c){
+      var r = c.getBoundingClientRect();
+      return x + W > r.left + sx && x < r.right + sx && y + H > r.top + sy - 4 && y < r.bottom + sy;
+    });
   }
 
   function plats(){
@@ -750,7 +795,12 @@ footer a{color:#fff}
     var dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
     if (dir) face = dir;
     x = clamp(x + dir * 3.6 * dt, 4, root.clientWidth - W - 4);
-    if (keys.jump) { keys.jump = false; if (onGround) { vy = -12; onGround = false; standing = null; } }
+    if (keys.jump) {
+      keys.jump = false;
+      if (onGround) { vy = -12; onGround = false; standing = null; }
+      else if (onWall()) { vy = -11; }
+      else if (airJumps > 0) { airJumps--; vy = -11; }
+    }
     if (keys.down) {
       keys.down = false;
       if (onGround) {
@@ -772,9 +822,11 @@ footer a{color:#fff}
         if (prevB <= p.t + tol && newB >= p.t && (!land || p.t < land.t)) land = p;
       }
     }
-    if (land) { y = land.t - H; vy = 0; onGround = true; standing = land.el; }
+    if (land) { y = land.t - H; vy = 0; onGround = true; standing = land.el; airJumps = 1; }
     else { onGround = false; standing = null; }
     setStood(onGround ? standing : null);
+    // climbed back up to the town: pop out of the well
+    if (vy < 0 && y + H < town.getBoundingClientRect().bottom + scrollY) { goHome(); return; }
 
     var sy = scrollY, vh = innerHeight, sc = y - sy, target = sy;
     if (sc > vh * 0.6) target = y - vh * 0.6;

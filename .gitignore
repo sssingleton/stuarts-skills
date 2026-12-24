@@ -6,3 +6,4 @@ __pycache__/
 index-v1-backup.html
 .vercel
 node_modules/
+_to_delete/

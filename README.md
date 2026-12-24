@@ -50,5 +50,7 @@ from his machines, machine names, email addresses, backend project IDs, function
 schemas, agent names, and anyone else's name. Replace a hardcoded path with a placeholder
 such as `<YOUR VAULT ROOT>`.
 
-## Share card
-`og-skills.png` (1200x630) is the link preview. To regenerate: edit `_og_build/card.html`, run `npm i @fontsource/press-start-2p @fontsource/vt323` inside `_og_build`, then `python3 render.py` from that folder. If the design changes, save it under a new name (`og-skills-v2.png`) and update the meta tags, because chat apps cache previews by URL.
+## Skill pages and share cards
+Each skill has its own page at `skills/<slug>/` with an animated link preview (`og/<slug>-v1.png` plays where animated PNG is supported, `og/<slug>-v1.mp4` is the `og:video`). Both are generated from the cards in `index.html` plus `_site_build/content.json`.
+
+After adding or editing a card: add its entry to `content.json`, give its title a link to `skills/<slug>/` like the others, then in `_site_build` run `npm i --no-save @fontsource/press-start-2p @fontsource/vt323` and `python3 build.py` (needs Pillow, fontTools, brotli, ffmpeg). Chat apps cache previews by URL, so bump `V` in `build.py` (and the home tags in `index.html`) when an image changes.

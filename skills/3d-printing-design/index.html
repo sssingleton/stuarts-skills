@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Printing Design: Parts that print the first time</title>
+<meta name="description" content="Parts that print the first time. A free skill for Claude.">
+<link rel="canonical" href="https://skills.stuartsingleton.com/skills/3d-printing-design/">
+<meta name="theme-color" content="#58a048">
+<meta property="og:site_name" content="Stuart's Skills">
+<meta property="og:title" content="3D Printing Design: Parts that print the first time">
+<meta property="og:description" content="Parts that print the first time. A free skill for Claude.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.stuartsingleton.com/skills/3d-printing-design/">
+<meta property="og:image" content="https://skills.stuartsingleton.com/og/3d-printing-design-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel-art card for the 3D Printing Design skill">
+<meta property="og:video" content="https://skills.stuartsingleton.com/og/3d-printing-design-v1.mp4">
+<meta property="og:video:secure_url" content="https://skills.stuartsingleton.com/og/3d-printing-design-v1.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Printing Design: Parts that print the first time">
+<meta name="twitter:description" content="Parts that print the first time. A free skill for Claude.">
+<meta name="twitter:image" content="https://skills.stuartsingleton.com/og/3d-printing-design-v1.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2358a048'/><rect x='4' y='4' width='8' height='8' fill='%2388c070'/><rect x='20' y='4' width='8' height='8' fill='%2388c070'/><rect x='12' y='12' width='8' height='8' fill='%23f0f0f0'/><rect x='4' y='20' width='24' height='8' fill='%23c07038'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill.css">
+</head>
+<body class="dev">
+<header class="sky"><div class="wrap">
+  <a class="back" href="/#dev">◀ All skills</a>
+  <div class="plaque">
+    <div class="eyebrow">Development</div>
+    <h1>3D Printing Design</h1>
+    <p class="tagline">Parts that print the first time</p>
+    <div class="actions">
+      <a class="btn" href="/downloads/3d-printing-design.skill" download="3d-printing-design.skill">Install · 76 KB</a>
+      <button class="btn alt" id="share" type="button" data-title="3D Printing Design" data-url="https://skills.stuartsingleton.com/skills/3d-printing-design/">Share this skill</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="box"><h2>What it does</h2><p>Design-for-additive co-pilot for FDM. Wall thickness, overhangs, tolerances, orientation, part splitting — plus a geometry pre-flight and a headless slicer check that report real print time, grams and warnings before you waste six hours.</p>
+    <div class="tags"><span class="tag">FDM</span><span class="tag">OpenSCAD</span><span class="tag">STL check</span><span class="tag">Bambu</span></div></section>
+  <section class="box"><h2>How it works</h2><p>Describe the part. It models it, checks walls, overhangs and fit, and can slice it for real print time and grams.</p></section>
+  <section class="box"><h2>Try saying</h2><ul class="say"><li>Design a snap-fit box</li><li>Why did my print warp?</li><li>How many fit on one plate?</li></ul></section>
+  <section class="box"><h2>Install</h2><ol><li>Download the <code>.skill</code> file. Don't unzip it.</li><li>In Claude open <code>Customize</code> then <code>Skills</code>.</li><li>Click <code>+</code>, <code>Create skill</code>, <code>Upload a skill</code>, and pick the file.</li></ol>
+    <p class="small">Greyed out? Rename it to <code>.zip</code>. No upload button? Turn on code execution in <code>Settings › Capabilities</code>.</p></section>
+  <section class="box"><h2>In the box</h2><ul class="files"><li>references/python-mesh-cad.md</li><li>references/fusion360-workflows.md</li><li>references/printability-rules.md</li><li>references/test-coupons-and-verification.md</li><li>references/production-and-3mf.md</li><li>references/troubleshooting.md</li><li>references/openscad-patterns.md</li><li>references/virtual-preflight.md</li><li>references/bambu-studio-settings.md</li><li>assets/p1s-0.4-pla-0.20-standard.project_settings.config</li><li>SKILL.md</li><li>scripts/requirements.txt</li><li>scripts/selftest.py</li><li>scripts/slice_check.py</li><li>scripts/preflight_check.py</li></ul></section>
+  
+  <nav class="more"><h2>More like this</h2><a href="/skills/bug-hunter/">Bug Hunter</a><a href="/skills/game-design/">Game Design</a><a href="/skills/obsidian-brain/">Obsidian Brain</a></nav>
+</main>
+<footer>BUILT BY STUART · POWERED BY CLAUDE</footer>
+<script>
+document.getElementById('share').onclick=async function(){
+  var b=this,d={title:b.dataset.title,url:b.dataset.url};
+  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(d.url);b.textContent='Link copied!'}catch(e){prompt('Copy this link',d.url)}
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Wiki: A wiki that writes and links itself</title>
+<meta name="description" content="A wiki that writes and links itself. A free skill for Claude.">
+<link rel="canonical" href="https://skills.stuartsingleton.com/skills/llm-wiki/">
+<meta name="theme-color" content="#58a048">
+<meta property="og:site_name" content="Stuart's Skills">
+<meta property="og:title" content="LLM Wiki: A wiki that writes and links itself">
+<meta property="og:description" content="A wiki that writes and links itself. A free skill for Claude.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.stuartsingleton.com/skills/llm-wiki/">
+<meta property="og:image" content="https://skills.stuartsingleton.com/og/llm-wiki-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel-art card for the LLM Wiki skill">
+<meta property="og:video" content="https://skills.stuartsingleton.com/og/llm-wiki-v1.mp4">
+<meta property="og:video:secure_url" content="https://skills.stuartsingleton.com/og/llm-wiki-v1.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Wiki: A wiki that writes and links itself">
+<meta name="twitter:description" content="A wiki that writes and links itself. A free skill for Claude.">
+<meta name="twitter:image" content="https://skills.stuartsingleton.com/og/llm-wiki-v1.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2358a048'/><rect x='4' y='4' width='8' height='8' fill='%2388c070'/><rect x='20' y='4' width='8' height='8' fill='%2388c070'/><rect x='12' y='12' width='8' height='8' fill='%23f0f0f0'/><rect x='4' y='20' width='24' height='8' fill='%23c07038'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill.css">
+</head>
+<body class="brain">
+<header class="sky"><div class="wrap">
+  <a class="back" href="/#brain">◀ All skills</a>
+  <div class="plaque">
+    <div class="eyebrow">Knowledge &amp; Memory</div>
+    <h1>LLM Wiki</h1>
+    <p class="tagline">A wiki that writes and links itself</p>
+    <div class="actions">
+      <a class="btn" href="/downloads/llm-wiki.skill" download="llm-wiki.skill">Install · 36 KB</a>
+      <button class="btn alt" id="share" type="button" data-title="LLM Wiki" data-url="https://skills.stuartsingleton.com/skills/llm-wiki/">Share this skill</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="box"><h2>What it does</h2><p>A compounding knowledge wiki. Ingests articles, PDFs and transcripts, extracts linked concept atoms, flags contradictions, and gets richer with every source instead of piling up unread.</p>
+    <div class="tags"><span class="tag">Zettelkasten</span><span class="tag">ingest</span><span class="tag">glossary</span></div></section>
+  <section class="box"><h2>How it works</h2><p>Feed it articles, PDFs or transcripts. It pulls out the ideas, links them and keeps the wiki healthy.</p></section>
+  <section class="box"><h2>Try saying</h2><ul class="say"><li>Add this article to my wiki</li><li>What does my wiki say about sync licensing?</li><li>Find the gaps in my wiki</li></ul></section>
+  <section class="box"><h2>Install</h2><ol><li>Download the <code>.skill</code> file. Don't unzip it.</li><li>In Claude open <code>Customize</code> then <code>Skills</code>.</li><li>Click <code>+</code>, <code>Create skill</code>, <code>Upload a skill</code>, and pick the file.</li></ol>
+    <p class="small">Greyed out? Rename it to <code>.zip</code>. No upload button? Turn on code execution in <code>Settings › Capabilities</code>.</p></section>
+  <section class="box"><h2>In the box</h2><ul class="files"><li>references/categorization-guide.md</li><li>references/lint-workflow.md</li><li>references/ingest-workflow.md</li><li>references/search-tools.md</li><li>references/query-workflow.md</li><li>references/page-templates.md</li><li>references/dataview-snippets.md</li><li>references/anti-patterns.md</li><li>SKILL.md</li><li>scripts/bootstrap.sh</li><li>templates/entity.md</li><li>templates/concept.md</li><li>templates/term.md</li><li>templates/category-hub.md</li><li>templates/synthesis.md</li><li>templates/disambiguation.md</li><li>templates/source.md</li><li>templates/moc.md</li><li>bootstrap/_index.md</li><li>bootstrap/MOC-seed-Business.md</li><li>bootstrap/MOC-seed-Health.md</li><li>bootstrap/MOC-seed-Psychology.md</li><li>bootstrap/README.md</li><li>bootstrap/MOC-seed-Philosophy.md</li><li>bootstrap/_open-questions.md</li><li>bootstrap/MOC-seed-Science.md</li><li>bootstrap/MOC-seed-Music.md</li><li>bootstrap/_log.md</li><li>bootstrap/MOC-seed-Technology.md</li><li>bootstrap/_schema.md</li></ul></section>
+  
+  <nav class="more"><h2>More like this</h2><a href="/skills/obsidian-brain/">Obsidian Brain</a><a href="/skills/self-learning/">Self Learning</a><a href="/skills/executive-function/">Executive Function</a></nav>
+</main>
+<footer>BUILT BY STUART · POWERED BY CLAUDE</footer>
+<script>
+document.getElementById('share').onclick=async function(){
+  var b=this,d={title:b.dataset.title,url:b.dataset.url};
+  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(d.url);b.textContent='Link copied!'}catch(e){prompt('Copy this link',d.url)}
+};
+</script>
+</body>
+</html>
