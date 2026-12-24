@@ -24,12 +24,14 @@ Manual install: `unzip <name>.skill -d ~/.claude/skills/` (the zip already holds
 
 ## Contents
 
-16 skills across 5 categories — knowledge & memory, focus & mind,
+17 skills across 5 categories — knowledge & memory, focus & mind,
 thinking & strategy, development, music industry.
 
 Only skills authored by Stuart are published here. Skills built on third-party
 engines or catalogs (ui-ux-pro-max, public-apis, marketing-seo, web-fetch-tool)
 are deliberately excluded.
+prompt-translator is written here but credits the pstack skills (MIT) it is based on;
+its package carries that license.
 
 ## Rebuilding a package
 
